@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import logo from "../assets/Joytime_logo.jpg";
+import logo from "../assets/Joytime_logo.webp";
 import "../styles/navbar.css";
 
 export default function Navbar() {
