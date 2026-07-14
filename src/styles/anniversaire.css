@@ -1,0 +1,185 @@
+.anniversaire-page {
+    min-height: 100vh;
+    background: #0f172a;
+    padding: 50px 20px;
+    position: relative;
+}
+
+.anniversaire-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.anniversaire-header h1 {
+    font-size: 4rem;
+    margin-bottom: 15px;
+    color: #fbcf60;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-family: "Segoe Script", "Comic Sans MS", cursive, sans-serif;
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.anniversaire-header p {
+    font-size: 1.2rem;
+    color: #e2e8f0;
+}
+
+.anniversaire-slides {
+    display: flex;
+    flex-direction: column;
+    gap: 45px;
+    align-items: center;
+}
+
+.anniversaire-slide-card {
+    width: 90%;
+    max-width: 1100px;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 3px solid #fbcf60;
+    background: #1e293b;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.anniversaire-slide-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+.anniversaire-slide-card img {
+    width: 100%;
+    display: block;
+}
+
+.reserve-floating-btn {
+    position: fixed;
+    right: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 50;
+    background: #fbcf60;
+    color: #0f172a;
+    padding: 16px 26px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    font-family: "Segoe Script", "Comic Sans MS", cursive, sans-serif;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.reserve-floating-btn:hover {
+    background: #f59e0b;
+    transform: translateY(-50%) scale(1.08);
+}
+
+.reservation-section {
+    width: 90%;
+    max-width: 1000px;
+    margin: 70px auto 0;
+    padding: 40px;
+    background: #1e293b;
+    border: 3px solid #fbcf60;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.reservation-section h2 {
+    color: #fbcf60;
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    font-family: "Segoe Script", "Comic Sans MS", cursive, sans-serif;
+}
+
+.reservation-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full-width {
+    grid-column: span 2;
+}
+
+.form-group label {
+    margin-bottom: 8px;
+    color: #fbcf60;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 14px;
+    border-radius: 10px;
+    border: 2px solid transparent;
+    outline: none;
+    font-size: 1rem;
+    background: #f8fafc;
+    color: #0f172a;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #fbcf60;
+}
+
+.reservation-submit {
+    grid-column: span 2;
+    justify-self: center;
+    background: #9333ea;
+    color: white;
+    border: none;
+    padding: 16px 36px;
+    border-radius: 999px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.reservation-submit:hover {
+    background: #7e22ce;
+    transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+    .anniversaire-header h1 {
+        font-size: 2.5rem;
+    }
+
+    .reserve-floating-btn {
+        right: 15px;
+        bottom: 20px;
+        top: auto;
+        transform: none;
+        padding: 14px 22px;
+    }
+
+    .reserve-floating-btn:hover {
+        transform: scale(1.05);
+    }
+
+    .reservation-form {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full-width,
+    .reservation-submit {
+        grid-column: span 1;
+    }
+
+    .reservation-section {
+        padding: 25px;
+    }
+}

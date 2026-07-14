@@ -1,0 +1,238 @@
+html,
+body {
+    margin: 0;
+    min-height: 100%;
+    background: #0f172a;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+/* HERO */
+.hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.hero.hero--hidden {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.hero.hero--visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* overlay sombre */
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+/* contenu */
+.hero-content {
+    position: relative;
+    text-align: left;
+    max-width: 400px;
+}
+
+/* logo */
+.hero-logo {
+    width: 180px;
+    margin-bottom: 20px;
+}
+
+/* titre */
+.hero-content h1 {
+    font-size: 3rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* description */
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    color: #ddd;
+}
+
+.hero-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+/* bouton */
+.hero-btn {
+    background: #9333ea;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.hero-btn:hover {
+    background: #7e22ce;
+}
+
+/* CONTENU */
+.container {
+    padding: 40px;
+    background: #0f172a;
+}
+
+.section-title {
+    color: #fbcf60;
+    font-size: 2.6rem;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-family: "Segoe Script", "Comic Sans MS", cursive, sans-serif;
+}
+
+.menu-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.menu-page h1 {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    color: #fbcf60;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-family: "Segoe Script", "Comic Sans MS", cursive, sans-serif;
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.pdf {
+    width: 100%;
+    max-width: 900px;
+    min-height: 70vh;
+    border: none;
+    background: white;
+    margin: 20px 0;
+
+    border-radius: 12px;
+
+}
+
+.contact-page {
+    padding: 40px;
+    background: #0f172a;
+}
+
+.contact-header {
+    max-width: 900px;
+    margin-bottom: 40px;
+}
+
+.contact-header h1 {
+    font-size: 3rem;
+    color: #fbcf60;
+    margin-bottom: 20px;
+}
+
+.contact-header p {
+    max-width: 700px;
+    line-height: 1.8;
+    color: #ddd;
+    font-size: 1.1rem;
+}
+
+.contact-grid {
+    display: grid;
+    gap: 24px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.contact-card,
+.contact-link {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+    padding: 28px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.contact-card:hover,
+.contact-link:hover {
+    transform: translateY(-4px);
+    background: rgba(251, 207, 96, 0.12);
+}
+
+.contact-card img,
+.contact-link img {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+}
+
+.contact-card h2,
+.contact-link h2 {
+    margin: 0;
+    font-size: 1.4rem;
+    color: #fbcf60;
+}
+
+.contact-card p,
+.contact-link p {
+    margin: 8px 0 14px;
+    color: #e5e7eb;
+    font-size: 1rem;
+}
+
+@media (max-width: 900px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.contact-card a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.contact-card a:hover {
+    color: #f59e0b;
+}
+
+.contact-link {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    padding: 22px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: transform 0.25s ease, background 0.25s ease;
+    text-decoration: none;
+    color: inherit;
+}
+
+.contact-link:hover {
+    transform: translateY(-4px);
+    background: rgba(251, 207, 96, 0.08);
+}

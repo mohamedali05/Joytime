@@ -1,0 +1,44 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background: black;
+}
+
+.navbar-logo {
+  height: 70px;
+  width: auto;
+  transition: transform 0.3s ease;
+}
+
+.navbar-logo:hover {
+  transform: scale(1.1);
+}
+
+.logo-link {
+  text-decoration: none;
+}
+
+.navbar a {
+  margin-left: 20px;
+  color: #fbcf60;
+  text-decoration: none;
+  font-family: "Segoe Script", "Comic Sans MS", cursive, sans-serif;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: color 0.3s ease;
+}
+
+.navbar a:hover {
+  color: #f59e0b;
+}
+
+.navbar a.active {
+  color: #f59e0b;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 2px;
+}
