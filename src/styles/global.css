@@ -85,9 +85,12 @@ body {
     z-index: 0;
 }
 
-/* Petit écran : image entière visible (pas de recadrage) — le hero prend la
-   hauteur naturelle de l'image et le texte se superpose par-dessus. */
-@media (max-width: 768px) {
+/* Écran portrait ou carré : l'image carrée serait rognée sur les côtés en
+   `cover`. On affiche donc l'image entière — le hero prend sa hauteur
+   naturelle et le texte se superpose par-dessus. Basé sur l'orientation
+   (ratio) plutôt qu'une largeur fixe → couvre iPads portrait, téléphones et
+   toute fenêtre plus haute que large. */
+@media (max-aspect-ratio: 1/1) {
     .hero {
         height: auto;
         display: block;
