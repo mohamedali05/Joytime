@@ -2,14 +2,9 @@ import { useState, useRef, useEffect, useCallback, useLayoutEffect } from "react
 import HTMLFlipBook from "react-pageflip";
 import "../styles/menu.css";
 
-// Deux jeux d'images générés par conversion_img/pdf_to_webp.py :
-//  - desktop : pages entières (double-panneau), carrées  → flipbook
-//  - mobile  : chaque page découpée en 1 panneau portrait → carrousel plein écran
-const desktopModules = import.meta.glob("../assets/menu/*.webp", {
-    eager: true,
-    import: "default",
-});
-const mobileModules = import.meta.glob("../assets/menu_mobile/*.webp", {
+// 8 pages portrait du menu (assets/new_menu/page_00X.webp).
+// Le même jeu sert au mode livre (double-page desktop) et au carrousel mobile.
+const pageModules = import.meta.glob("../assets/new_menu/*.webp", {
     eager: true,
     import: "default",
 });
@@ -19,11 +14,14 @@ const sortModules = (modules) =>
         .sort()
         .map((path) => modules[path]);
 
-const desktopPages = sortModules(desktopModules);
-const mobilePages = sortModules(mobileModules);
+const pages = sortModules(pageModules);
+const desktopPages = pages;
+const mobilePages = pages;
 
-const MIN_PAGE = 200;
-const MAX_PAGE = 1200;
+// Ratio réel d'une page = largeur / hauteur (3898 × 7087).
+const PAGE_RATIO = 3898 / 7087;
+const MIN_PAGE = 150;
+const MAX_PAGE = 700;
 
 // Mode "livre" (double-page) seulement si l'écran est large ET paysage :
 // il faut la place pour deux pages lisibles côte à côte. Sinon, carrousel
@@ -38,7 +36,10 @@ export default function Menu() {
     const controlsRef = useRef(null);
     const carouselRef = useRef(null);
     const [spread, setSpread] = useState(wantsSpread());
-    const [dims, setDims] = useState({ width: 480, height: 480 });
+    const [dims, setDims] = useState({
+        width: 330,
+        height: Math.round(330 / PAGE_RATIO),
+    });
     // Hauteur réellement disponible pour le livre / les panneaux
     const [availH, setAvailH] = useState(600);
     // Index de la page (ou du panneau) actuellement visible
@@ -57,11 +58,12 @@ export default function Menu() {
         const controlsH = controlsRef.current?.offsetHeight ?? 56;
         const h = Math.max(200, window.innerHeight - stageTop - controlsH - 28);
         setAvailH(h);
-        // Mode livre : plus grande double-page carrée qui tient
-        // (2 pages ≤ largeur, 1 page ≤ hauteur).
-        let p = Math.min(stageW / 2, h, MAX_PAGE);
-        p = Math.max(MIN_PAGE, Math.floor(p * 0.99));
-        setDims({ width: p, height: p });
+        // Mode livre : deux pages portrait côte à côte.
+        //  - largeur d'une page limitée par la moitié de la scène,
+        //  - hauteur (= largeur / ratio) limitée par la hauteur dispo.
+        let w = Math.min(stageW / 2, h * PAGE_RATIO, MAX_PAGE);
+        w = Math.max(MIN_PAGE, Math.floor(w));
+        setDims({ width: w, height: Math.floor(w / PAGE_RATIO) });
     }, []);
 
     const applyMode = useCallback(() => {
@@ -146,8 +148,6 @@ export default function Menu() {
 
     return (
         <div className="container menu-page">
-            <h1>Menu</h1>
-
             <div className="flipbook-area">
                 {spread && (
                     <button
@@ -162,35 +162,45 @@ export default function Menu() {
 
                 <div className="flipbook-stage" ref={stageRef}>
                     {spread ? (
-                        <HTMLFlipBook
-                            ref={bookRef}
-                            width={dims.width}
-                            height={dims.height}
-                            size="fixed"
-                            minWidth={MIN_PAGE}
-                            maxWidth={MAX_PAGE}
-                            minHeight={MIN_PAGE}
-                            maxHeight={MAX_PAGE}
-                            showCover={true}
-                            mobileScrollSupport={true}
-                            maxShadowOpacity={0.5}
-                            drawShadow={true}
-                            flippingTime={700}
-                            usePortrait={false}
-                            startPage={0}
-                            className="flipbook"
-                            onFlip={(e) => setIndex(e.data)}
-                        >
-                            {desktopPages.map((src, i) => (
-                                <div className="flip-page" key={i}>
-                                    <img
-                                        src={src}
-                                        alt={`Menu Joytime — page ${i + 1}`}
-                                        draggable={false}
-                                    />
-                                </div>
-                            ))}
-                        </HTMLFlipBook>
+                        <>
+                            <HTMLFlipBook
+                                key={`${dims.width}x${dims.height}`}
+                                ref={bookRef}
+                                width={dims.width}
+                                height={dims.height}
+                                size="fixed"
+                                minWidth={MIN_PAGE}
+                                maxWidth={MAX_PAGE}
+                                minHeight={MIN_PAGE}
+                                maxHeight={1600}
+                                showCover={true}
+                                mobileScrollSupport={true}
+                                maxShadowOpacity={0.6}
+                                drawShadow={true}
+                                flippingTime={700}
+                                usePortrait={false}
+                                startPage={0}
+                                className="flipbook"
+                                onFlip={(e) => setIndex(e.data)}
+                            >
+                                {desktopPages.map((src, i) => (
+                                    <div className="flip-page" key={i}>
+                                        <img
+                                            src={src}
+                                            alt={`Menu Joytime — page ${i + 1}`}
+                                            draggable={false}
+                                        />
+                                    </div>
+                                ))}
+                            </HTMLFlipBook>
+                            {/* Ombrage central : la reliure entre les deux pages */}
+                            {index > 0 && index < totalPages - 1 && (
+                                <div
+                                    className="book-gutter"
+                                    style={{ height: dims.height }}
+                                />
+                            )}
+                        </>
                     ) : (
                         <div
                             className="menu-carousel"

@@ -1,4 +1,5 @@
 .navbar {
+  position: relative;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -20,16 +21,22 @@
   text-decoration: none;
 }
 
+.navbar-links {
+  display: flex;
+  align-items: center;
+}
+
 .navbar a {
   margin-left: 20px;
   color: #fbcf60;
   text-decoration: none;
-  font-family: "Segoe Script", "Comic Sans MS", cursive, sans-serif;
+  font-family: "Fredoka", "Segoe UI", sans-serif;
   font-size: 1.2rem;
   font-weight: bold;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   transition: color 0.3s ease;
+  white-space: nowrap;
 }
 
 .navbar a:hover {
@@ -41,4 +48,73 @@
   text-decoration: underline;
   text-underline-offset: 5px;
   text-decoration-thickness: 2px;
+}
+
+/* Bouton burger : caché sur desktop */
+.navbar-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.navbar-toggle span {
+  display: block;
+  width: 28px;
+  height: 3px;
+  border-radius: 2px;
+  background: #fbcf60;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Animation croix quand ouvert */
+.navbar-toggle.open span:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+
+.navbar-toggle.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.navbar-toggle.open span:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+/* ---------- MOBILE / TABLETTE ---------- */
+@media (max-width: 768px) {
+  .navbar-toggle {
+    display: flex;
+  }
+
+  .navbar-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    background: black;
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+    z-index: 20;
+  }
+
+  .navbar-links.open {
+    max-height: 320px;
+    padding: 8px 0 16px;
+  }
+
+  .navbar a {
+    margin: 0;
+    padding: 14px 20px;
+    font-size: 1.3rem;
+  }
 }

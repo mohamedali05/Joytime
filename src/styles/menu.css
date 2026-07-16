@@ -7,8 +7,9 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    text-align: center;
     box-sizing: border-box;
-    padding: clamp(12px, 2vh, 22px) clamp(8px, 2vw, 24px) clamp(12px, 2vh, 20px);
+    padding: clamp(12px, 2vh, 22px) clamp(4px, 1.5vw, 20px) clamp(12px, 2vh, 20px);
     gap: clamp(6px, 1.4vh, 14px);
 }
 
@@ -17,6 +18,11 @@
     flex: 0 0 auto;
     margin: 0;
     font-size: clamp(1.7rem, 4vw, 2.6rem);
+    color: #fbcf60;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-family: "Fredoka", "Segoe UI", sans-serif;
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
 }
 
 /* Zone horizontale : flèche · livre · flèche */
@@ -33,12 +39,32 @@
 
 /* Région mesurée : prend toute la largeur restante entre les flèches */
 .flipbook-stage {
+    position: relative;
     flex: 1 1 auto;
     min-width: 0;
     height: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+/* Ombrage central du livre (reliure entre les deux pages ouvertes) */
+.book-gutter {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: clamp(24px, 4vw, 60px);
+    pointer-events: none;
+    z-index: 5;
+    background: linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0) 0%,
+        rgba(0, 0, 0, 0.28) 45%,
+        rgba(0, 0, 0, 0.38) 50%,
+        rgba(0, 0, 0, 0.28) 55%,
+        rgba(0, 0, 0, 0) 100%
+    );
 }
 
 /* ---------- MODE LIVRE (double-page desktop) ---------- */
@@ -87,13 +113,14 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    overflow: hidden;
 }
 
 .menu-slide img {
+    width: auto;
+    height: 100%;
     max-width: 100%;
     max-height: 100%;
-    height: auto;
-    width: auto;
     display: block;
     border-radius: 8px;
     user-select: none;

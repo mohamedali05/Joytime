@@ -67,14 +67,16 @@ export default function Home() {
             {/* CONTENU */}
             <div className="container">
                 <h2 className="section-title">{servicesTitle}</h2>
-                {cards.map((card, index) => (
-                    <Card
-                        key={card.title}
-                        title={card.title}
-                        img={cardsImages[index]}
-                        desc={card.desc}
-                    />
-                ))}
+                <div className="cards-grid">
+                    {cards.map((card, index) => (
+                        <Card
+                            key={card.title}
+                            title={card.title}
+                            img={cardsImages[index]}
+                            desc={card.desc}
+                        />
+                    ))}
+                </div>
             </div>
         </div>
     );

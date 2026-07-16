@@ -1,3 +1,9 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 html,
 body {
     margin: 0;
@@ -6,7 +12,8 @@ body {
 }
 
 body {
-    font-family: Arial, sans-serif;
+    font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+    font-size: 18px;
     color: white;
 }
 
@@ -41,8 +48,8 @@ body {
 /* contenu */
 .hero-content {
     position: relative;
-    text-align: left;
-    max-width: 400px;
+    text-align: center;
+    max-width: 600px;
 }
 
 /* logo */
@@ -53,8 +60,12 @@ body {
 
 /* titre */
 .hero-content h1 {
-    font-size: 3rem;
-    font-weight: bold;
+    font-family: "Fredoka", "Segoe UI", sans-serif;
+    font-size: clamp(2.4rem, 6vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: #fbcf60;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
     margin-bottom: 20px;
 }
 
@@ -72,6 +83,32 @@ body {
     height: 100%;
     object-fit: cover;
     z-index: 0;
+}
+
+/* Petit écran : image entière visible (pas de recadrage) — le hero prend la
+   hauteur naturelle de l'image et le texte se superpose par-dessus. */
+@media (max-width: 768px) {
+    .hero {
+        height: auto;
+        display: block;
+    }
+
+    .hero-image {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .hero-content {
+        position: absolute;
+        inset: 0;
+        max-width: none;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 24px;
+    }
 }
 
 /* bouton */
@@ -102,24 +139,7 @@ body {
     margin-bottom: 25px;
     text-transform: uppercase;
     letter-spacing: 0.12em;
-    font-family: "Segoe Script", "Comic Sans MS", cursive, sans-serif;
-}
-
-.menu-page {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-}
-
-.menu-page h1 {
-    font-size: 4rem;
-    margin-bottom: 20px;
-    color: #fbcf60;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    font-family: "Segoe Script", "Comic Sans MS", cursive, sans-serif;
-    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    font-family: "Fredoka", "Segoe UI", sans-serif;
 }
 
 .pdf {

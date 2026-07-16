@@ -1,4 +1,3 @@
-import { useEffect, useRef, useState } from "react";
 import slide2 from "../assets/anniversaires/anniversaire-slide-2.webp";
 import slide3 from "../assets/anniversaires/anniversaire-slide-3.webp";
 import slide4 from "../assets/anniversaires/anniversaire-slide-4.webp";
@@ -6,9 +5,6 @@ import slide5 from "../assets/anniversaires/anniversaire-slide-5.webp";
 import "../styles/anniversaire.css";
 
 export default function Anniversaire() {
-    const [isReservationVisible, setReservationVisible] = useState(false);
-    const reservationRef = useRef(null);
-
     const slides = [
         {
             id: 1,
@@ -37,24 +33,6 @@ export default function Anniversaire() {
 
     const minDate = tomorrow.toISOString().split("T")[0];
 
-    useEffect(() => {
-        const observer = new IntersectionObserver(
-            ([entry]) => setReservationVisible(entry.isIntersecting),
-            {
-                root: null,
-                threshold: 0.2,
-            }
-        );
-
-        if (reservationRef.current) {
-            observer.observe(reservationRef.current);
-        }
-
-        return () => {
-            observer.disconnect();
-        };
-    }, []);
-
     const handleSubmit = (event) => {
         event.preventDefault();
 
@@ -77,12 +55,6 @@ export default function Anniversaire() {
 
     return (
         <main className="anniversaire-page">
-            {!isReservationVisible && (
-                <a href="#reservation-anniversaire" className="reserve-floating-btn">
-                    Réserver
-                </a>
-            )}
-
             <section className="anniversaire-header">
                 <h1>Anniversaires JoyTime</h1>
                 <p>
@@ -98,7 +70,7 @@ export default function Anniversaire() {
                 ))}
             </section>
 
-            <section id="reservation-anniversaire" ref={reservationRef} className="reservation-section">
+            <section id="reservation-anniversaire" className="reservation-section">
                 <h2>Réserver une formule anniversaire</h2>
 
                 <form className="reservation-form" onSubmit={handleSubmit}>
