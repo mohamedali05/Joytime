@@ -1,0 +1,229 @@
+/* Bandeau d'accueil : vidéo plein cadre (JOYO à Tunis au coucher du soleil),
+   texte d'accueil qui apparaît quand JOYO arrive devant la salle d'arcade (.is-fin). */
+
+.hero-trailer {
+    --ink: #1a0b2e;
+    position: relative;
+    height: max(560px, calc(100svh - 110px));
+    overflow: hidden;
+    background: #2b1160;
+    isolation: isolate;
+    font-family: "Fredoka", "Segoe UI", sans-serif;
+}
+
+.ht-media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 50%;
+}
+
+/* Lieu et heure, façon jeu vidéo, au début du plan */
+.ht-caption {
+    position: absolute;
+    left: 4vw;
+    top: 6%;
+    margin: 0;
+    z-index: 2;
+    padding: 0.35em 0.9em;
+    border: 3px solid var(--ink);
+    background: #ffc93c;
+    color: var(--ink);
+    font-size: clamp(0.9rem, 2vw, 1.3rem);
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    box-shadow: 5px 5px 0 var(--ink);
+    opacity: 0;
+    animation: ht-caption 4s ease-out 0.4s both;
+}
+@keyframes ht-caption {
+    0% { opacity: 0; transform: translateX(-30px) rotate(-3deg); }
+    15%, 75% { opacity: 1; transform: translateX(0) rotate(-3deg); }
+    100% { opacity: 0; transform: translateX(0) rotate(-3deg); }
+}
+
+.ht-veil {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background: linear-gradient(100deg, rgba(26, 11, 46, 0.75) 0%, rgba(26, 11, 46, 0.4) 32%, transparent 55%);
+    opacity: 0;
+    transition: opacity 0.9s ease;
+}
+
+.ht-text {
+    position: absolute;
+    left: 4vw;
+    top: 12%;
+    z-index: 4;
+    /* reste à gauche de l'enseigne JoyTime (qui commence vers 40 % de la largeur) */
+    max-width: min(440px, 31vw);
+    color: #fff;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.is-fin .ht-veil { opacity: 1; }
+.is-fin .ht-text { opacity: 1; transform: none; }
+
+.ht-text h1 {
+    margin: 0 0 20px;
+    font-size: clamp(2rem, 3.9vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.05;
+    color: #ffc93c;
+    -webkit-text-stroke: 5px var(--ink);
+    paint-order: stroke fill;
+    text-shadow: 4px 5px 0 var(--ink), 0 0 28px rgba(255, 79, 154, 0.55);
+}
+.ht-text p {
+    display: inline-block;
+    margin: 0;
+    padding: 0.7em 1em;
+    border: 3px solid var(--ink);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 5px 5px 0 var(--ink);
+    font-family: "Poppins", "Segoe UI", sans-serif;
+    font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+    line-height: 1.55;
+    color: var(--ink);
+}
+
+/* ---------- Bandeau écrit (ruban néon qui défile en bas) ---------- */
+.ht-bandeau {
+    position: absolute;
+    left: -2%;
+    right: -2%;
+    bottom: 5%;
+    z-index: 4;
+    overflow: hidden;
+    rotate: -2deg;
+    background: linear-gradient(90deg, #ff4f9a, #ff7a5c 50%, #ff4f9a);
+    border-block: 3px solid var(--ink);
+    box-shadow: 0 0 24px rgba(255, 79, 154, 0.65), 0 6px 0 var(--ink);
+    opacity: 0;
+    transform: translateY(140%);
+    transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.is-bande .ht-bandeau { opacity: 1; transform: none; }
+
+.ht-bandeau-piste {
+    display: flex;
+    width: max-content;
+    animation: ht-defile 18s linear infinite;
+}
+.ht-bandeau-groupe {
+    display: flex;
+    flex: none;
+    margin: 0;
+}
+.ht-bandeau-groupe {
+    align-items: center;
+}
+.ht-bandeau-msg {
+    padding: 0.35em 1em;
+    white-space: nowrap;
+    font-size: clamp(1.1rem, 2.4vw, 1.9rem);
+    font-weight: 700;
+    color: #fff;
+    -webkit-text-stroke: 1.5px var(--ink);
+    paint-order: stroke fill;
+    text-shadow: 2px 3px 0 var(--ink);
+}
+.ht-bandeau-msg[lang="ar"] {
+    font-family: "Tajawal", "Segoe UI", "Arial", sans-serif;
+    color: #ffe14d;
+}
+/* Séparateur étoile entre les messages */
+.ht-bandeau-sep {
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    color: #2ec5ff;
+    text-shadow: 0 0 8px #2ec5ff, 1px 2px 0 var(--ink);
+}
+@keyframes ht-defile {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/* Bouton son (en haut à droite) */
+.ht-sound {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    z-index: 5;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 3px solid var(--ink);
+    border-radius: 50%;
+    background: #ffc93c;
+    box-shadow: 3px 3px 0 var(--ink);
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+.ht-sound[aria-pressed="false"] { animation: ht-pulse 1.6s ease-in-out infinite; }
+.ht-sound:focus-visible { outline: 3px solid #2ec5ff; outline-offset: 2px; }
+@keyframes ht-pulse {
+    0%, 100% { box-shadow: 3px 3px 0 var(--ink), 0 0 0 0 rgba(255, 201, 60, 0.6); }
+    50% { box-shadow: 3px 3px 0 var(--ink), 0 0 0 10px rgba(255, 201, 60, 0); }
+}
+
+/* ---------- Écrans en portrait : JOYO au centre, texte en haut ---------- */
+@media (max-aspect-ratio: 1/1) {
+    /* En portrait, la vidéo 16:9 est montrée en entier (façade + logo + JOYO),
+       puis le bandeau et le texte d'accueil en dessous, sans rien masquer. */
+    .hero-trailer {
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        background: linear-gradient(180deg, #2b1160, #1a0b2e);
+    }
+    .ht-media {
+        position: relative;
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+    .ht-veil { display: none; }
+    .ht-bandeau {
+        position: relative;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        order: 1;
+        margin: 10px -2% 0;
+    }
+    .ht-text { order: 2; }
+    .ht-text {
+        position: relative;
+        left: auto;
+        top: auto;
+        max-width: none;
+        padding: 22px 6vw 30px;
+        text-align: center;
+        opacity: 1;
+        transform: none;
+    }
+    .ht-text h1 { font-size: clamp(1.9rem, 8.5vw, 2.8rem); margin-bottom: 14px; }
+    .ht-caption {
+        top: 10px;
+        bottom: auto;
+        left: 12px;
+        font-size: 0.8rem;
+        white-space: nowrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ht-veil,
+    .ht-text { transition: none; }
+    .ht-sound,
+    .ht-bandeau-piste { animation: none; }
+    .ht-bandeau { transition: none; }
+}
