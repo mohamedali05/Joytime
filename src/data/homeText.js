@@ -1,7 +1,7 @@
 export const homeText = {
     heroTitle: [
         "Joytime,",
-        "l'expérience gaming ultime"
+        "Jouez. Vibrez. Partagez."
     ],
     heroDescription: "Arcade, consoles, café et fun. Un lieu unique pour jouer, se détendre et partager.",
     servicesTitle: "Nos services",

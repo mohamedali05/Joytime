@@ -1,4 +1,3 @@
-import gmail from "../assets/social_media/gmail.png";
 import whatsapp from "../assets/social_media/whatsapp.svg";
 import facebook from "../assets/social_media/facebook.svg";
 import instagram from "../assets/social_media/instagram.svg";

@@ -6,11 +6,17 @@
     transition: all 0.3s ease;
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
     position: relative;
-    width: 90%;
-    max-width: 1200px;
-    margin: 30px auto;
+    width: 100%;
     display: flex;
-    min-height: 400px;
+    flex-direction: column;
+}
+
+.cards-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+    max-width: 900px;
+    margin: 0 auto;
 }
 
 .card.card--hidden {
@@ -32,39 +38,64 @@
     border-color: #f59e0b;
 }
 
-.card img {
+.card-image-container img {
+    display: block;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
 }
 
 .card-content {
     padding: 30px;
-    width: 50%;
+    width: 100%;
+    min-width: 0;
+    flex: 1 1 auto;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
+    gap: 12px;
 }
 
 .card-content h2 {
     color: #fbcf60;
-    font-size: 2.5rem;
-    margin-bottom: 20px;
-    font-family: "Segoe Script", "Comic Sans MS", cursive, sans-serif;
+    font-size: clamp(1.8rem, 7vw, 2.5rem);
+    margin: 0 0 8px;
+    font-family: "Fredoka", "Segoe UI", sans-serif;
     text-transform: uppercase;
     letter-spacing: 0.05em;
+    overflow-wrap: break-word;
+    word-break: break-word;
 }
 
 .card-content p {
     color: #e2e8f0;
-    font-size: 1.1rem;
-    line-height: 1.6;
+    font-size: 1.2rem;
+    line-height: 1.7;
 }
 
 .card-description {
     color: #e2e8f0;
-    font-size: 1.1rem;
-    line-height: 1.6;
+    font-size: 1.2rem;
+    line-height: 1.7;
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.card-description p {
+    margin: 0 0 12px;
+}
+
+.card-description> :first-child {
+    margin-top: 0;
+}
+
+.card-description> :last-child {
+    margin-bottom: 0;
+}
+
+.card-description hr {
+    border: none;
+    border-top: 1px solid rgba(251, 207, 96, 0.3);
+    margin: 14px 0;
 }
 
 .card-description h1,
@@ -112,10 +143,11 @@
     text-decoration-color: #f59e0b;
 }
 
+/* Image en haut, pleine largeur, dans tous les formats */
 .card-image-container {
     position: relative;
-    width: 50%;
-    height: 100%;
+    width: 100%;
+    background: #0f172a;
 }
 
 .arrow {
