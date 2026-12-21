@@ -57,8 +57,19 @@ changing files in that folder**, no code change needed. It renders in two modes
 decided purely by available geometry, not device model:
 
 - **Spread / book mode** (`react-pageflip`) when `window.innerWidth >= 900` AND
-  landscape — two portrait pages side by side.
-- **Carousel mode** (scroll-snap, one panel) otherwise.
+  landscape — two portrait pages side by side. Page width is sized from the
+  stage width (capped by `MAX_PAGE` = 480px) so the text stays readable; the
+  book is therefore taller than the screen and the user scrolls to read it
+  (side arrows and the counter bar are sticky; flipping scrolls back to the
+  top of the book).
+- **Vertical reading mode** otherwise: pages stacked full width (max 640px), read
+  by scrolling the page; a sticky bottom bar shows the page counter and
+  prev/next buttons (an `IntersectionObserver` tracks the current page).
+
+Page 1 loads first with high priority; the other pages only get their `src` once
+it has loaded. `PAGE_RATIO` (Menu.jsx) and `aspect-ratio` (menu.css) must match
+the images' width/height (currently 0.35, rendered from
+`src/data/Menu_Joytime.pdf` cropped to its trim box).
 
 A `ResizeObserver` + resize/orientation listeners recompute the mode and page
 dimensions from the rendered stage size and the fixed `PAGE_RATIO`. When editing,

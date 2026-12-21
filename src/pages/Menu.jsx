@@ -3,7 +3,8 @@ import HTMLFlipBook from "react-pageflip";
 import "../styles/menu.css";
 
 // 8 pages portrait du menu (assets/new_menu/page_00X.webp).
-// Le même jeu sert au mode livre (double-page desktop) et au carrousel mobile.
+// Le même jeu sert au mode livre (double-page desktop) et à la lecture
+// verticale (mobile/tablette portrait).
 const pageModules = import.meta.glob("../assets/new_menu/*.webp", {
     eager: true,
     import: "default",
@@ -18,52 +19,71 @@ const pages = sortModules(pageModules);
 const desktopPages = pages;
 const mobilePages = pages;
 
-// Ratio réel d'une page = largeur / hauteur (3898 × 7087).
-const PAGE_RATIO = 3898 / 7087;
+// Chargement : la page 1 est téléchargée seule, en priorité. Les autres ne
+// reçoivent leur `src` qu'une fois la page 1 chargée (`loading="lazy"` ne
+// suffit pas : dans le livre, le navigateur les juge « proches » et
+// les télécharge toutes d'emblée) → la première page s'affiche au plus vite.
+const imgProps = (src, i, firstLoaded, onFirstLoad) =>
+    i === 0
+        ? { src, fetchPriority: "high", onLoad: onFirstLoad }
+        : { src: firstLoaded ? src : undefined, decoding: "async" };
+
+// Ratio réel d'une page = largeur / hauteur (format fini du PDF
+// src/data/Menu_Joytime.pdf : 297,6 × 850,4 pt → images 1200 × 3429 px).
+const PAGE_RATIO = 0.35;
 const MIN_PAGE = 150;
-const MAX_PAGE = 700;
+// Largeur d'une page en mode livre : assez grande pour lire le texte sans
+// zoomer. Le livre dépasse alors la hauteur de l'écran → on fait défiler la
+// page pour le lire (flèches et compteur restent visibles, voir menu.css).
+const MAX_PAGE = 480;
 
 // Mode "livre" (double-page) seulement si l'écran est large ET paysage :
-// il faut la place pour deux pages lisibles côte à côte. Sinon, carrousel
-// plein écran d'un panneau à la fois (bien plus lisible sur mobile/tablette
-// portrait). Décision fondée sur la place réelle, pas sur un modèle d'appareil.
+// il faut la place pour deux pages lisibles côte à côte. Sinon, lecture
+// verticale : pages pleine largeur empilées, on fait défiler au doigt (les
+// pages, très hautes et étroites, seraient illisibles affichées en entier).
+// Décision fondée sur la place réelle, pas sur un modèle d'appareil.
 const wantsSpread = () =>
     window.innerWidth >= 900 && window.innerWidth >= window.innerHeight;
 
 export default function Menu() {
     const bookRef = useRef(null);
     const stageRef = useRef(null);
-    const controlsRef = useRef(null);
-    const carouselRef = useRef(null);
+    const listRef = useRef(null);
     const [spread, setSpread] = useState(wantsSpread());
     const [dims, setDims] = useState({
         width: 330,
         height: Math.round(330 / PAGE_RATIO),
     });
-    // Hauteur réellement disponible pour le livre / les panneaux
-    const [availH, setAvailH] = useState(600);
-    // Index de la page (ou du panneau) actuellement visible
+    // Index de la page actuellement visible
     const [index, setIndex] = useState(0);
 
     const totalPages = spread ? desktopPages.length : mobilePages.length;
 
+    // Les pages suivantes se chargent une fois la page 1 affichée
+    // (ou après 2 s au plus tard, par sécurité).
+    const [firstLoaded, setFirstLoaded] = useState(false);
+    const onFirstLoad = useCallback(() => setFirstLoaded(true), []);
+    useEffect(() => {
+        const t = setTimeout(onFirstLoad, 2000);
+        return () => clearTimeout(t);
+    }, [onFirstLoad]);
+
     // Mesure la zone disponible (définie par le flexbox CSS) et en déduit la
-    // taille du contenu. Tout vient de la géométrie rendue → s'adapte à tous
+    // taille du livre. Tout vient de la géométrie rendue → s'adapte à tous
     // les écrans, sans constante d'appareil.
     const measure = useCallback(() => {
         const stage = stageRef.current;
         if (!stage) return;
-        const stageW = stage.clientWidth;
-        const stageTop = stage.getBoundingClientRect().top;
-        const controlsH = controlsRef.current?.offsetHeight ?? 56;
-        const h = Math.max(200, window.innerHeight - stageTop - controlsH - 28);
-        setAvailH(h);
-        // Mode livre : deux pages portrait côte à côte.
-        //  - largeur d'une page limitée par la moitié de la scène,
-        //  - hauteur (= largeur / ratio) limitée par la hauteur dispo.
-        let w = Math.min(stageW / 2, h * PAGE_RATIO, MAX_PAGE);
+        // Mode livre : deux pages portrait côte à côte, la largeur d'une page
+        // limitée par la moitié de la scène et par MAX_PAGE. La hauteur suit
+        // (= largeur / ratio), même si elle dépasse l'écran : avec des pages
+        // aussi étroites, tout faire tenir en hauteur les rend illisibles.
+        let w = Math.min(stage.clientWidth / 2, MAX_PAGE);
         w = Math.max(MIN_PAGE, Math.floor(w));
-        setDims({ width: w, height: Math.floor(w / PAGE_RATIO) });
+        const h = Math.floor(w / PAGE_RATIO);
+        setDims((d) =>
+            d.width === w && d.height === h ? d : { width: w, height: h }
+        );
     }, []);
 
     const applyMode = useCallback(() => {
@@ -94,34 +114,39 @@ export default function Menu() {
         if (spread) {
             bookRef.current?.pageFlip()?.flipPrev();
         } else {
-            scrollCarousel(-1);
+            scrollToPage(index - 1);
         }
     };
     const goNext = () => {
         if (spread) {
             bookRef.current?.pageFlip()?.flipNext();
         } else {
-            scrollCarousel(1);
+            scrollToPage(index + 1);
         }
     };
 
-    const scrollCarousel = (dir) => {
-        const el = carouselRef.current;
-        if (!el) return;
-        const target = Math.min(
-            Math.max(index + dir, 0),
-            mobilePages.length - 1
-        );
-        el.scrollTo({ left: target * el.clientWidth, behavior: "smooth" });
+    const scrollToPage = (target) => {
+        const i = Math.min(Math.max(target, 0), mobilePages.length - 1);
+        listRef.current?.children[i]?.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+        });
     };
 
-    // Suit le panneau visible dans le carrousel
-    const onCarouselScroll = () => {
-        const el = carouselRef.current;
-        if (!el) return;
-        const i = Math.round(el.scrollLeft / el.clientWidth);
-        if (i !== index) setIndex(i);
-    };
+    // Lecture verticale : la page courante est celle qui traverse le milieu
+    // de l'écran.
+    useEffect(() => {
+        if (spread || !listRef.current) return;
+        const io = new IntersectionObserver(
+            (entries) =>
+                entries.forEach((e) => {
+                    if (e.isIntersecting) setIndex(Number(e.target.dataset.index));
+                }),
+            { rootMargin: "-50% 0px -50% 0px" }
+        );
+        [...listRef.current.children].forEach((el) => io.observe(el));
+        return () => io.disconnect();
+    }, [spread]);
 
     // Navigation clavier (les deux modes)
     useEffect(() => {
@@ -147,7 +172,7 @@ export default function Menu() {
     };
 
     return (
-        <div className="container menu-page">
+        <div className={`container menu-page${spread ? "" : " menu-page--list"}`}>
             <div className="flipbook-area">
                 {spread && (
                     <button
@@ -172,7 +197,7 @@ export default function Menu() {
                                 minWidth={MIN_PAGE}
                                 maxWidth={MAX_PAGE}
                                 minHeight={MIN_PAGE}
-                                maxHeight={1600}
+                                maxHeight={2400}
                                 showCover={true}
                                 mobileScrollSupport={true}
                                 maxShadowOpacity={0.6}
@@ -181,14 +206,24 @@ export default function Menu() {
                                 usePortrait={false}
                                 startPage={0}
                                 className="flipbook"
-                                onFlip={(e) => setIndex(e.data)}
+                                onFlip={(e) => {
+                                    setIndex(e.data);
+                                    // Après avoir tourné la page, revenir en
+                                    // haut du livre si on l'avait fait défiler.
+                                    const top =
+                                        stageRef.current?.getBoundingClientRect().top;
+                                    if (top < 0)
+                                        stageRef.current.scrollIntoView({
+                                            behavior: "smooth",
+                                        });
+                                }}
                             >
                                 {desktopPages.map((src, i) => (
                                     <div className="flip-page" key={i}>
                                         <img
-                                            src={src}
                                             alt={`Menu Joytime — page ${i + 1}`}
                                             draggable={false}
+                                            {...imgProps(src, i, firstLoaded, onFirstLoad)}
                                         />
                                     </div>
                                 ))}
@@ -202,20 +237,16 @@ export default function Menu() {
                             )}
                         </>
                     ) : (
-                        <div
-                            className="menu-carousel"
-                            ref={carouselRef}
-                            onScroll={onCarouselScroll}
-                            style={{ height: availH }}
-                        >
+                        <div className="menu-list" ref={listRef}>
                             {mobilePages.map((src, i) => (
-                                <div className="menu-slide" key={i}>
-                                    <img
-                                        src={src}
-                                        alt={`Menu Joytime — panneau ${i + 1}`}
-                                        draggable={false}
-                                    />
-                                </div>
+                                <img
+                                    key={i}
+                                    data-index={i}
+                                    alt={`Menu Joytime — page ${i + 1}`}
+                                    draggable={false}
+                                    {...imgProps(src, i, firstLoaded, onFirstLoad)}
+                                    {...(i > 0 && { loading: "lazy" })}
+                                />
                             ))}
                         </div>
                     )}
@@ -233,13 +264,13 @@ export default function Menu() {
                 )}
             </div>
 
-            <div className="flip-controls" ref={controlsRef}>
+            <div className="flip-controls">
                 {!spread && (
                     <button
                         className="flip-nav flip-nav--bar"
                         onClick={goPrev}
                         disabled={index === 0}
-                        aria-label="Panneau précédent"
+                        aria-label="Page précédente"
                     >
                         ‹
                     </button>
@@ -250,7 +281,7 @@ export default function Menu() {
                         className="flip-nav flip-nav--bar"
                         onClick={goNext}
                         disabled={index >= totalPages - 1}
-                        aria-label="Panneau suivant"
+                        aria-label="Page suivante"
                     >
                         ›
                     </button>

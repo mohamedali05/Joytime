@@ -90,42 +90,46 @@
     -webkit-user-drag: none;
 }
 
-/* ---------- MODE CARROUSEL (panneau plein écran mobile/tablette) ---------- */
-.menu-carousel {
-    display: flex;
+/* ---------- MODE LECTURE VERTICALE (mobile / tablette portrait) ---------- */
+/* Pages pleine largeur empilées : on lit en faisant défiler la page. */
+.menu-page--list .flipbook-stage {
+    height: auto;
+}
+
+.menu-list {
     width: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    border-radius: 8px;
-}
-
-.menu-carousel::-webkit-scrollbar {
-    display: none;
-}
-
-.menu-slide {
-    flex: 0 0 100%;
-    height: 100%;
-    scroll-snap-align: center;
+    max-width: 640px; /* tablettes : évite des pages démesurées */
     display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
+    flex-direction: column;
+    gap: clamp(10px, 2.5vw, 18px);
 }
 
-.menu-slide img {
-    width: auto;
-    height: 100%;
-    max-width: 100%;
-    max-height: 100%;
+.menu-list img {
+    width: 100%;
+    height: auto;
+    /* Réserve la place de la page avant son chargement (fond discret au
+       lieu d'un vide) — ratio des fichiers de new_menu/. */
+    aspect-ratio: 0.35; /* = PAGE_RATIO dans Menu.jsx */
+    background: rgba(255, 255, 255, 0.12);
     display: block;
     border-radius: 8px;
+    scroll-margin-top: 12px;
     user-select: none;
     -webkit-user-drag: none;
     box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* Barre de navigation collée en bas de l'écran pendant la lecture
+   (les deux modes : le livre aussi dépasse la hauteur de l'écran) */
+.flip-controls {
+    position: sticky;
+    bottom: 12px;
+    z-index: 10;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.88);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 
 /* Boutons de navigation */
@@ -145,6 +149,15 @@
     justify-content: center;
     transition: transform 0.2s ease, background 0.2s ease, opacity 0.2s ease;
     box-shadow: 0 6px 18px rgba(147, 51, 234, 0.45);
+}
+
+/* Flèches latérales du livre : le livre est plus haut que l'écran, elles
+   restent donc à mi-hauteur de l'écran pendant le défilement. */
+.flip-nav--side {
+    align-self: flex-start;
+    position: sticky;
+    top: 45vh;
+    margin-top: 30vh;
 }
 
 .flip-nav:hover:not(:disabled) {
