@@ -36,8 +36,8 @@ export default function Contact() {
             <section className="contact-header">
                 <h1>Nous contacter</h1>
                 <p>
-                    Retrouvez-nous sur les réseaux ou écrivez-nous directement par email
-                    ou WhatsApp. Nous sommes à votre disposition pour répondre à toutes
+                    Retrouvez-nous sur les réseaux ou écrivez-nous directement sur
+                    WhatsApp. Nous sommes à votre disposition pour répondre à toutes
                     vos questions.
                 </p>
             </section>
