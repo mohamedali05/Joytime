@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import "../styles/hero-montage.css";
-// Montage d'extraits des reels Instagram (itération v3, voir montage/JOURNAL.md), coupé sur la
+// Montage d'extraits des reels Instagram (itération v4, voir montage/JOURNAL.md), coupé sur la
 // musique « Sports - Sport Rock » de JonasBlakewood (Pixabay Content License, usage commercial
 // libre, attribution non requise).
 import videoOrdi from "../assets/video/montage-ordi.mp4";
@@ -9,6 +9,8 @@ import posterOrdi from "../assets/video/montage-ordi.webp";
 import posterMobile from "../assets/video/montage-mobile.webp";
 import finOrdi from "../assets/video/montage-ordi-fin.webp";
 import finMobile from "../assets/video/montage-mobile-fin.webp";
+// Logo néon détouré (fond transparent) pour l'écran de fin sur fond noir.
+import logoNeon from "../assets/Joytime_logo_neon.webp";
 
 // Même seuil que le reste du site : écran plus haut que large = version verticale.
 const REQUETE_PORTRAIT = "(max-aspect-ratio: 1/1)";
@@ -27,11 +29,11 @@ const ecoute = (requete, rappel) => {
 
 /**
  * En-tête de la page d'accueil : montage d'ambiance (arcades, parc, zone PS5, café)
- * joué une seule fois. Sur l'impact final de la musique, le titre et la description
- * apparaissent en douceur, puis la vidéo s'arrête sur sa dernière image.
+ * joué une seule fois. Sur l'impact final de la musique, l'image passe au noir (flash blanc
+ * qui retombe) : le titre et la description apparaissent à gauche et le logo à droite.
  * Lecture automatique sans son (règle des navigateurs) ; le bouton son relance
  * le montage depuis le début avec la musique.
- * Avec « moins d'animations » : image finale fixe et texte affiché directement.
+ * Avec « moins d'animations » : écran de fin (noir, logo et texte) affiché directement.
  */
 export default function HeroMontage({ title, description, text }) {
     const videoRef = useRef(null);
@@ -116,7 +118,7 @@ export default function HeroMontage({ title, description, text }) {
                     aria-hidden="true"
                 />
             )}
-            <div className="hm-voile" />
+            <img className="hm-logo" src={logoNeon} alt="JoyTime" />
 
             <div className="hm-content">
                 <h1>

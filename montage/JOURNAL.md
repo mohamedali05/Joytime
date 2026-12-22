@@ -149,3 +149,19 @@ Les numéros de plan suivent la liste de `iterations/v1/NOTES.md`.
 - `IMPACT` = 20,1 s dans `HeroMontage.jsx` ;
 - lint et build OK ;
 - vérifié dans le navigateur.
+
+## v4 (22/12/2026), demande de l'utilisateur
+- **Plan retiré :** le dernier plan (café plein avec une famille, de 20,10 à 23,03 s).
+- **À la place :** sur le coup final (20,10 s), un flash blanc qui retombe au noir en 0,5 s, puis du
+  noir jusqu'à la fin. La musique de la v3 est inchangée, avec sa résonance finale.
+  - Script : `montage/fin_noir.py`, qui part de la v3.
+  - Poids : ordinateur 9,2 Mo, mobile 4,6 Mo.
+- **Écran de fin dans le site, sur le noir :**
+  - sur ordinateur : texte à gauche, logo JoyTime à droite ;
+  - sur téléphone : logo en haut, texte en bas.
+  - Le logo est détouré, sans son fond bleu ni le liseré du bord :
+    `src/assets/Joytime_logo_neon.webp`.
+  - Il apparaît en fondu avec un léger zoom, juste après le titre.
+- **Vérifications :**
+  - écran de fin contrôlé dans le navigateur, sur ordinateur et sur téléphone ;
+  - lint et build OK.
