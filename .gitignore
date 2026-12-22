@@ -30,6 +30,19 @@ dist-ssr
 # Playwright MCP (captures et journaux)
 .playwright-mcp/
 
+# Ancien backend FastAPI (remplacé par la fonction Vercel api/reservation.js)
+backend/
+
+# Assets non utilisés par le site (gardés en local seulement)
+src/assets/Menu.pdf
+src/assets/_backup_rotation/
+src/assets/menu/
+src/assets/menu_mobile/
+src/assets/social_media/gmail.webp
+
+# Dossier de transfert temporaire
+transfer-01a1e55b/
+
 # Montage vidéo : sources et itérations (lourdes, non versionnées)
 montage/sources/
 montage/iterations/

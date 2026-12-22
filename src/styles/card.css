@@ -15,7 +15,7 @@
     display: flex;
     flex-direction: column;
     gap: 60px;
-    max-width: 900px;
+    max-width: 1200px;
     margin: 0 auto;
 }
 
@@ -41,7 +41,8 @@
 .card-image-container img {
     display: block;
     width: 100%;
-    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
 }
 
 .card-content {
@@ -202,4 +203,68 @@
 
 .indicator.active {
     background: #fbcf60;
+}
+
+/* Grand écran : photo carrée à côté de la description (alternée) */
+@media (min-width: 900px) {
+    .card {
+        flex-direction: row;
+        align-items: stretch;
+    }
+
+    .card:nth-child(even) {
+        flex-direction: row-reverse;
+    }
+
+    .card-image-container {
+        flex: 0 0 46%;
+        width: 46%;
+        align-self: center;
+    }
+
+    .card-content {
+        padding: 28px 32px;
+        justify-content: center;
+    }
+
+    .card-description,
+    .card-content p {
+        font-size: 1.05rem;
+        line-height: 1.6;
+    }
+
+    .card-content h2 {
+        font-size: clamp(1.8rem, 3vw, 2.3rem);
+    }
+}
+
+/* Petits écrans d'ordinateur : texte plus compact pour que la carte tienne à l'écran */
+@media (min-width: 900px) and (max-width: 1199px) {
+    .card-content {
+        padding: 20px 24px;
+        gap: 8px;
+    }
+
+    .card-content h2 {
+        margin-bottom: 4px;
+    }
+
+    .card-description,
+    .card-content p {
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+
+    .card-description p {
+        margin-bottom: 8px;
+    }
+
+    .card-description h3 {
+        margin-top: 0.6rem;
+        margin-bottom: 0.3rem;
+    }
+
+    .card-description hr {
+        margin: 10px 0;
+    }
 }

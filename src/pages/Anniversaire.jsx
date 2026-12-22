@@ -1,3 +1,4 @@
+import { useState } from "react";
 import slide2 from "../assets/anniversaires/anniversaire-slide-2.webp";
 import slide3 from "../assets/anniversaires/anniversaire-slide-3.webp";
 import slide4 from "../assets/anniversaires/anniversaire-slide-4.webp";
@@ -33,10 +34,13 @@ export default function Anniversaire() {
 
     const minDate = tomorrow.toISOString().split("T")[0];
 
-    const handleSubmit = (event) => {
+    const [envoiEnCours, setEnvoiEnCours] = useState(false);
+
+    const handleSubmit = async (event) => {
         event.preventDefault();
 
-        const formData = new FormData(event.target);
+        const form = event.target;
+        const formData = new FormData(form);
 
         const reservation = {
             nom: formData.get("nom"),
@@ -47,10 +51,28 @@ export default function Anniversaire() {
             message: formData.get("message"),
         };
 
-        console.log("Réservation anniversaire :", reservation);
+        setEnvoiEnCours(true);
 
-        alert("Nous avons pris en compte votre réservation et nous vous contacterons d'ici peu.");
-        event.target.reset();
+        try {
+            const reponse = await fetch("/api/reservation", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(reservation),
+            });
+
+            if (!reponse.ok) {
+                const data = await reponse.json().catch(() => ({}));
+                alert(data.erreur || "Une erreur est survenue. Merci de nous appeler directement.");
+                return;
+            }
+
+            alert("Nous avons pris en compte votre réservation et nous vous contacterons d'ici peu.");
+            form.reset();
+        } catch {
+            alert("Impossible d'envoyer la demande. Vérifiez votre connexion ou appelez-nous directement.");
+        } finally {
+            setEnvoiEnCours(false);
+        }
     };
 
     return (
@@ -91,7 +113,7 @@ export default function Anniversaire() {
                             type="tel"
                             id="telephone"
                             name="telephone"
-                            placeholder="Ex : 98 785 314"
+                            placeholder="Ex : 98 785 305"
                             pattern="[0-9]{8}"
                             maxLength="8"
                             required
@@ -127,6 +149,7 @@ export default function Anniversaire() {
                             id="nombrePersonnes"
                             name="nombrePersonnes"
                             min="6"
+                            max="100"
                             placeholder="Ex : 10"
                             required
                         />
@@ -142,8 +165,12 @@ export default function Anniversaire() {
                         />
                     </div>
 
-                    <button type="submit" className="reservation-submit">
-                        Envoyer la demande
+                    <button
+                        type="submit"
+                        className="reservation-submit"
+                        disabled={envoiEnCours}
+                    >
+                        {envoiEnCours ? "Envoi en cours…" : "Envoyer la demande"}
                     </button>
                 </form>
             </section>

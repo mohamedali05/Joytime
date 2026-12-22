@@ -37,7 +37,7 @@ Affrontez vos amis sur vos jeux préférés et vivez des sessions intenses dans 
 ### 🎮 Tarifs
 
 - **15 DT** / heure / manette
-- **25 DT** / 2 heures / manette
+- **1 plat + 1 boisson** = 2 heures / manette
             `,
         },
         {
@@ -67,7 +67,22 @@ Chez **Joytime**, on ne vient pas seulement jouer… on vient aussi savourer.
         },
         {
             title: "Playground",
-            desc: `Notre espace dédié aux enfants propose des jeux adaptés à tous les âges, des structures gonflables aux jeux éducatifs. Les parents peuvent profiter pleinement de leur session gaming pendant que les petits s'amusent en toute sécurité. Un lieu magique où l'imagination des enfants prend vie, avec des animateurs qualifiés pour garantir des moments de joie inoubliables.`,
+            desc: `Notre espace dédié aux enfants propose des jeux adaptés à tous les âges, des structures gonflables aux jeux éducatifs. Les parents peuvent profiter pleinement de leur session gaming pendant que les petits s'amusent en toute sécurité. Un lieu magique où l'imagination des enfants prend vie, avec des animateurs qualifiés pour garantir des moments de joie inoubliables.
+
+---
+
+### 🎟️ Tarifs
+
+- **13 DT** / heure
+- **20 DT** / 2 heures
+
+### ⏰ Happy Hour
+
+- Du **lundi au vendredi** : de **12h à 16h**
+- Le **samedi et dimanche** : de **9h à 14h**
+
+Pendant ces horaires, le tarif Happy Hour s'applique : **10 DT** la 1ère heure et **5 DT** la 2ème heure, au lieu de 13 DT et 7 DT.
+`,
         },
     ],
 };

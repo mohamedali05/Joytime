@@ -2,13 +2,17 @@ import Card from "../components/Card";
 import HeroMontage from "../components/HeroMontage";
 import { homeText } from "../data/homeText";
 import playstation1 from "../assets/playstation_1.webp";
+import playstation2 from "../assets/playstation_2.webp";
 import playstation3 from "../assets/playstation_3.webp";
+import playstation4 from "../assets/playstation_4.webp";
 import arcade1 from "../assets/arcade_1.webp";
 import arcade2 from "../assets/arcade_2.webp";
 import arcade3 from "../assets/arcade_3.webp";
+import arcade4 from "../assets/arcade_4.webp";
 import playground1 from "../assets/playground_1.webp";
 import playground2 from "../assets/playground_2.webp";
 import playground3 from "../assets/playground_3.webp";
+import playground4 from "../assets/playground_4.webp";
 import cafe1 from "../assets/cafe_1.webp";
 import cafe2 from "../assets/cafe_2.webp";
 import cafe3 from "../assets/cafe_3.webp";
@@ -16,9 +20,9 @@ import cafe4 from "../assets/cafe_4.webp";
 
 
 export default function Home() {
-    const ps5Images = [playstation1, playstation3];
-    const arcade = [arcade1, arcade2, arcade3];
-    const playground = [playground1, playground2, playground3];
+    const ps5Images = [playstation1, playstation2, playstation3, playstation4];
+    const arcade = [arcade1, arcade2, arcade3, arcade4];
+    const playground = [playground1, playground2, playground3, playground4];
     const cafe = [cafe1, cafe2, cafe3, cafe4];
     const { heroTitle, heroDescription, montage, servicesTitle, cards } = homeText;
     const cardsImages = [ps5Images, arcade, cafe, playground];

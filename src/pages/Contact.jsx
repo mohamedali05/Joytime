@@ -7,8 +7,8 @@ export default function Contact() {
     const contacts = [
         {
             title: "WhatsApp",
-            description: "98 785 314",
-            href: "https://wa.me/21698785314",
+            description: "98 785 305",
+            href: "https://wa.me/21698785305",
             icon: whatsapp,
         },
         {
