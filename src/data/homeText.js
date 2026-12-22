@@ -36,7 +36,6 @@ Affrontez vos amis sur vos jeux préférés et vivez des sessions intenses dans 
 
 ### 🎮 Tarifs
 
-- **15 DT** / heure / manette
 - **1 plat + 1 boisson** = 2 heures / manette
             `,
         },
