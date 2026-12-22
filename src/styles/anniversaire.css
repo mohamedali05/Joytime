@@ -97,7 +97,7 @@
 
 .reservation-form {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 22px;
 }
 
@@ -126,6 +126,10 @@
     font-size: 1rem;
     background: #f8fafc;
     color: #0f172a;
+    /* Les champs (date notamment) ne doivent jamais dépasser leur colonne sur petit écran */
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
 }
 
 .form-group input:focus,
@@ -171,7 +175,7 @@
     }
 
     .reservation-form {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .form-group.full-width,
@@ -181,5 +185,25 @@
 
     .reservation-section {
         padding: 25px;
+    }
+}
+
+/* Petits téléphones : titres et marges réduits pour éviter tout débordement horizontal */
+@media (max-width: 480px) {
+    .anniversaire-header h1 {
+        font-size: clamp(1.8rem, 9vw, 2.5rem);
+        overflow-wrap: break-word;
+    }
+
+    .reservation-section {
+        width: auto;
+        margin-left: 0;
+        margin-right: 0;
+        padding: 20px 16px;
+    }
+
+    .reservation-section h2 {
+        font-size: clamp(1.5rem, 7vw, 2rem);
+        overflow-wrap: break-word;
     }
 }

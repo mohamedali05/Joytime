@@ -23,6 +23,16 @@ body {
     background: #0f172a;
 }
 
+@media (max-width: 599px) {
+    .container {
+        padding: 28px 14px;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+}
+
 .section-title {
     color: #fbcf60;
     font-size: 2.6rem;

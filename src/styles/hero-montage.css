@@ -119,6 +119,48 @@
     }
 }
 
+/* Petit téléphone vertical (ex. 320×568) : l'en-tête tient sous la barre de navigation
+   (~143 px en vertical) et le logo rétrécit pour laisser la place au texte. */
+@media (max-aspect-ratio: 1/1) and (max-height: 700px) {
+    .hero-montage {
+        height: max(420px, calc(100svh - 143px));
+    }
+    .hm-logo {
+        top: 5%;
+        width: min(64vw, 30svh);
+    }
+    .hm-content {
+        bottom: 5%;
+    }
+    .hm-content h1 {
+        margin-bottom: 12px;
+        font-size: clamp(1.8rem, 8.5vw, 2.4rem);
+    }
+    .hm-content p {
+        font-size: 0.95rem;
+        line-height: 1.45;
+    }
+}
+
+/* Écran bas à l'horizontale (téléphone tourné) : l'en-tête tient dans la hauteur de l'écran. */
+@media (orientation: landscape) and (max-height: 560px) {
+    .hero-montage {
+        height: max(280px, calc(100svh - 110px));
+    }
+    .hm-logo {
+        width: min(34vw, calc(0.8 * max(280px, calc(100svh - 110px))));
+    }
+    .hm-content h1 {
+        margin-bottom: 12px;
+        font-size: clamp(1.7rem, 4.2vw, 2.4rem);
+        -webkit-text-stroke-width: 4px;
+    }
+    .hm-content p {
+        font-size: 0.95rem;
+        line-height: 1.45;
+    }
+}
+
 /* Bouton son (en haut à droite) */
 .hm-sound {
     position: absolute;
