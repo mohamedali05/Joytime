@@ -12,9 +12,9 @@ dist
 dist-ssr
 *.local
 
-# Claude Code
-.claude/
-**/.claude/
+# Claude Code (seuls les agents du projet sont versionnés)
+.claude/*
+!.claude/agents/
 
 # Editor directories and files
 .vscode/*
@@ -27,5 +27,9 @@ dist-ssr
 *.sln
 *.sw?
 
-# Playwright MCP (captures/snapshots de test)
+# Playwright MCP (captures et journaux)
 .playwright-mcp/
+
+# Montage vidéo : sources et itérations (lourdes, non versionnées)
+montage/sources/
+montage/iterations/

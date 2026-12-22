@@ -1,7 +1,6 @@
-import { useEffect, useRef } from "react";
 import Card from "../components/Card";
+import HeroMontage from "../components/HeroMontage";
 import { homeText } from "../data/homeText";
-import logo from "../assets/Joytime_logo.webp";
 import playstation1 from "../assets/playstation_1.webp";
 import playstation3 from "../assets/playstation_3.webp";
 import arcade1 from "../assets/arcade_1.webp";
@@ -21,48 +20,13 @@ export default function Home() {
     const arcade = [arcade1, arcade2, arcade3];
     const playground = [playground1, playground2, playground3];
     const cafe = [cafe1, cafe2, cafe3, cafe4];
-    const { heroTitle, heroDescription, servicesTitle, cards } = homeText;
+    const { heroTitle, heroDescription, montage, servicesTitle, cards } = homeText;
     const cardsImages = [ps5Images, arcade, cafe, playground];
-
-    const heroRef = useRef(null);
-
-    useEffect(() => {
-        const heroElement = heroRef.current;
-        if (!heroElement) return;
-
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                if (entry.isIntersecting) {
-                    heroElement.classList.add("hero--visible");
-                    observer.unobserve(heroElement);
-                }
-            },
-            { threshold: 0.1 }
-        );
-
-        observer.observe(heroElement);
-        return () => observer.disconnect();
-    }, []);
 
     return (
         <div>
-            {/* HERO */}
-            <div ref={heroRef} className="hero hero--hidden">
-                <img src={logo} alt="Joytime Logo" className="hero-image" />
-                <div className="hero-overlay" />
-                <div className="hero-content">
-                    <h1>
-                        {heroTitle.map((line, index) => (
-                            <span key={index}>
-                                {line}
-                                {index < heroTitle.length - 1 ? <br /> : null}
-                            </span>
-                        ))}
-                    </h1>
-
-                    <p>{heroDescription}</p>
-                </div>
-            </div>
+            {/* HERO : montage vidéo d'ambiance (extraits des reels Instagram) */}
+            <HeroMontage title={heroTitle} description={heroDescription} text={montage} />
 
             {/* CONTENU */}
             <div className="container">
