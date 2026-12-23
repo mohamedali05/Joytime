@@ -122,6 +122,17 @@ body {
     font-size: 1rem;
 }
 
+/* Carte « Adresse » : sur toute la largeur, en tête de la grille. */
+.contact-card-wide {
+    grid-column: 1 / -1;
+}
+
+.contact-action {
+    color: #fbcf60;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
 @media (max-width: 900px) {
     .contact-grid {
         grid-template-columns: 1fr;
