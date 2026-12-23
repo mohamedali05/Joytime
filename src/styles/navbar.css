@@ -1,10 +1,56 @@
+/* Hauteur de la barre, utilisée par les en-têtes vidéo de l'accueil
+   (hero-montage.css, joyo-trailer.css) pour tenir dans l'écran.
+   À ajuster si la barre change de taille. */
+:root {
+  --navbar-h: 152px;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --navbar-h: 110px;
+  }
+}
+
+/* Ligne du haut : JOYO à gauche, logo JoyTime au centre (et burger à droite
+   sur mobile). Sur ordinateur, les liens forment une 2e ligne centrée : sur
+   une seule ligne ils sont trop larges pour laisser le logo au milieu. */
 .navbar {
   position: relative;
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
+  row-gap: 14px;
   padding: 20px;
   background: black;
+}
+
+.navbar-links {
+  grid-column: 1 / -1;
+}
+
+.navbar-links a:first-child {
+  margin-left: 0;
+}
+
+.navbar > .logo-link:first-child {
+  justify-self: start;
+}
+
+.navbar a.navbar-center {
+  justify-self: center;
+  margin: 0 20px;
+}
+
+.navbar-logo-joytime {
+  filter: drop-shadow(0 0 10px rgba(46, 197, 255, 0.35));
+}
+
+.navbar-links {
+  justify-self: center;
+}
+
+.navbar-toggle {
+  justify-self: end;
 }
 
 .navbar-logo {
@@ -93,6 +139,8 @@
   }
 
   .navbar-links {
+    grid-column: auto;
+    justify-self: stretch;
     position: absolute;
     top: 100%;
     left: 0;

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import logo from "../assets/JOYO.webp";
+import logoJoytime from "../assets/Joytime_logo_neon_navbar.webp";
 import "../styles/navbar.css";
 
 export default function Navbar() {
@@ -14,6 +15,10 @@ export default function Navbar() {
         <nav className="navbar">
             <Link to="/" className="logo-link" onClick={close}>
                 <img src={logo} alt="JOYO, la mascotte JoyTime — accueil" className="navbar-logo" />
+            </Link>
+
+            <Link to="/" className="logo-link navbar-center" onClick={close}>
+                <img src={logoJoytime} alt="JoyTime — accueil" className="navbar-logo navbar-logo-joytime" />
             </Link>
 
             <button
