@@ -45,7 +45,7 @@ export default function Contact() {
             <section className="contact-header">
                 <h1>Nous contacter</h1>
                 <p>
-                    Venez nous rendre visite à Aouina, retrouvez-nous sur les réseaux
+                    Venez nous rendre visite, retrouvez-nous sur les réseaux
                     ou écrivez-nous directement sur WhatsApp. Nous sommes à votre
                     disposition pour répondre à toutes vos questions.
                 </p>

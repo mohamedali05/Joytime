@@ -3,10 +3,10 @@ export const homeText = {
         "Joytime,",
         "Jouez. Vibrez. Partagez."
     ],
-    heroDescription: "Arcade, consoles, café et fun. Un lieu unique pour jouer, se détendre et partager.",
+    heroDescription: "Café, aire de jeux, arcade et consoles. Un lieu unique pour jouer, se détendre et partager.",
     // En-tête vidéo : montage d'extraits des reels Instagram (voir components/HeroMontage.jsx).
     montage: {
-        label: "Vidéo d'ambiance : extraits des arcades, du parc de jeux, de la zone PS5 et du café JoyTime.",
+        label: "Vidéo d'ambiance : extraits du café, du parc de jeux, des arcades et de la zone PS5 JoyTime.",
         activerSon: "Activer la musique",
         couperSon: "Couper la musique",
     },

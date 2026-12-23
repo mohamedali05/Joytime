@@ -5,8 +5,8 @@
     <link rel="icon" type="image/webp" href="/src/assets/JOYO.webp" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Référencement : garder identique à "/" dans src/data/seoText.js -->
-    <title>JoyTime Aouina, Tunis – Arcade, PS5, café & aire de jeux</title>
-    <meta name="description" content="Salle d'arcade, consoles PS5, café-restaurant et aire de jeux pour enfants à Aouina, Tunis. Un lieu unique pour jouer, se détendre et partager." />
+    <title>JoyTime Aouina, Tunis – Café, aire de jeux, arcade & PS5</title>
+    <meta name="description" content="Café-restaurant, aire de jeux pour enfants, salle d'arcade et consoles PS5 à Aouina, Tunis. Un lieu unique pour jouer, se détendre et partager." />
     <link rel="canonical" href="https://www.joytimetunisie.com/" />
 
     <!-- Aperçu des liens partagés (WhatsApp, Facebook, Messenger…) -->
@@ -14,13 +14,44 @@
     <meta property="og:site_name" content="JoyTime" />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:url" content="https://www.joytimetunisie.com/" />
-    <meta property="og:title" content="JoyTime Aouina, Tunis – Arcade, PS5, café & aire de jeux" />
-    <meta property="og:description" content="Salle d'arcade, consoles PS5, café-restaurant et aire de jeux pour enfants à Aouina, Tunis. Un lieu unique pour jouer, se détendre et partager." />
+    <meta property="og:title" content="JoyTime Aouina, Tunis – Café, aire de jeux, arcade & PS5" />
+    <meta property="og:description" content="Café-restaurant, aire de jeux pour enfants, salle d'arcade et consoles PS5 à Aouina, Tunis. Un lieu unique pour jouer, se détendre et partager." />
     <meta property="og:image" content="https://www.joytimetunisie.com/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Logo néon JoyTime" />
     <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Données structurées (invisibles) : fiche d'établissement lue par Google
+         pour relier le site à la fiche Google Maps. Garder l'adresse et le
+         téléphone identiques à src/pages/Contact.jsx et à la fiche Google. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": ["EntertainmentBusiness", "CafeOrCoffeeShop"],
+        "@id": "https://www.joytimetunisie.com/#etablissement",
+        "name": "JoyTime",
+        "description": "Café-restaurant, aire de jeux pour enfants, salle d'arcade et consoles PS5 à Aouina, Tunis.",
+        "url": "https://www.joytimetunisie.com/",
+        "logo": "https://www.joytimetunisie.com/og-image.jpg",
+        "image": "https://www.joytimetunisie.com/og-image.jpg",
+        "telephone": "+216 98 785 305",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "59 Avenue Khaled Ibn El Walid",
+          "addressLocality": "Aouina, Tunis",
+          "postalCode": "2045",
+          "addressCountry": "TN"
+        },
+        "hasMap": "https://www.google.com/maps/search/?api=1&query=JoyTime%2C%2059%20Avenue%20Khaled%20Ibn%20El%20Walid%2C%20Aouina%202045%2C%20Tunis",
+        "menu": "https://www.joytimetunisie.com/menu",
+        "sameAs": [
+          "https://www.facebook.com/JoyTime.Tunisie/",
+          "https://www.instagram.com/joytime_tunisie/",
+          "https://www.tiktok.com/@joytime_tunisie"
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

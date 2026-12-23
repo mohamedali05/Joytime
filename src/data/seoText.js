@@ -11,9 +11,9 @@ export const SITE_URL = "https://www.joytimetunisie.com";
 
 export const seoText = {
     "/": {
-        title: "JoyTime Aouina, Tunis – Arcade, PS5, café & aire de jeux",
+        title: "JoyTime Aouina, Tunis – Café, aire de jeux, arcade & PS5",
         description:
-            "Salle d'arcade, consoles PS5, café-restaurant et aire de jeux pour enfants à Aouina, Tunis. Un lieu unique pour jouer, se détendre et partager.",
+            "Café-restaurant, aire de jeux pour enfants, salle d'arcade et consoles PS5 à Aouina, Tunis. Un lieu unique pour jouer, se détendre et partager.",
     },
     "/menu": {
         title: "Menu JoyTime – Café-restaurant à Aouina, Tunis",
