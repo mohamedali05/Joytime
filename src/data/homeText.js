@@ -66,7 +66,7 @@ Chez **Joytime**, on ne vient pas seulement jouer… on vient aussi savourer.
         },
         {
             title: "Playground",
-            desc: `Notre espace dédié aux enfants propose des jeux adaptés à tous les âges, des structures gonflables aux jeux éducatifs. Les parents peuvent profiter pleinement de leur session gaming pendant que les petits s'amusent en toute sécurité. Un lieu magique où l'imagination des enfants prend vie, avec des animateurs qualifiés pour garantir des moments de joie inoubliables.
+            desc: `Notre espace dédié aux enfants propose des jeux adaptés à tous les âges, des structures gonflables aux jeux éducatifs. Les parents peuvent savourer un café en toute tranquillité pendant que les petits s'amusent en toute sécurité. Un lieu magique où l'imagination des enfants prend vie, avec des animateurs qualifiés pour garantir des moments de joie inoubliables.
 
 ---
 

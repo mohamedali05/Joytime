@@ -30,7 +30,7 @@ export default function Navbar() {
             <div className={`navbar-links ${open ? "open" : ""}`}>
                 <Link to="/" className={isActive("/")} onClick={close}>Accueil</Link>
                 <Link to="/menu" className={isActive("/menu")} onClick={close}>Menu</Link>
-                <Link to="/anniversaire" className={isActive("/anniversaire")} onClick={close}>Anniversaire</Link>
+                <Link to="/anniversaire" className={isActive("/anniversaire")} onClick={close}>Réserver un anniversaire</Link>
                 <Link to="/nous-contacter" className={isActive("/nous-contacter")} onClick={close}>Nous contacter</Link>
             </div>
         </nav>

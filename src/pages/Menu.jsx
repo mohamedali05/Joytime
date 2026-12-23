@@ -2,7 +2,7 @@ import { useState, useRef, useEffect, useCallback, useLayoutEffect } from "react
 import HTMLFlipBook from "react-pageflip";
 import "../styles/menu.css";
 
-// 8 pages portrait du menu (assets/new_menu/page_00X.webp).
+// 7 pages portrait du menu (assets/new_menu/page_00X.webp).
 // Le même jeu sert au mode livre (double-page desktop) et à la lecture
 // verticale (mobile/tablette portrait).
 const pageModules = import.meta.glob("../assets/new_menu/*.webp", {
