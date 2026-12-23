@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect, useCallback, useLayoutEffect } from "react";
 import HTMLFlipBook from "react-pageflip";
+import { menuPageAlts } from "../data/menuText";
 import "../styles/menu.css";
 
 // 7 pages portrait du menu (assets/new_menu/page_00X.webp).
@@ -221,7 +222,7 @@ export default function Menu() {
                                 {desktopPages.map((src, i) => (
                                     <div className="flip-page" key={i}>
                                         <img
-                                            alt={`Menu Joytime — page ${i + 1}`}
+                                            alt={menuPageAlts[i] ?? `Menu Joytime — page ${i + 1}`}
                                             draggable={false}
                                             {...imgProps(src, i, firstLoaded, onFirstLoad)}
                                         />
@@ -242,7 +243,7 @@ export default function Menu() {
                                 <img
                                     key={i}
                                     data-index={i}
-                                    alt={`Menu Joytime — page ${i + 1}`}
+                                    alt={menuPageAlts[i] ?? `Menu Joytime — page ${i + 1}`}
                                     draggable={false}
                                     {...imgProps(src, i, firstLoaded, onFirstLoad)}
                                     {...(i > 0 && { loading: "lazy" })}

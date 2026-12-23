@@ -1,0 +1,42 @@
+/* ================= PAGE D'ACCUEIL : PRÉSENTATION ================= */
+/* Texte d'introduction entre la vidéo et « Nos services ». */
+
+.home-intro {
+    max-width: 900px;
+    margin: 10px auto 60px;
+    text-align: center;
+}
+
+.home-intro-text {
+    color: #e2e8f0;
+    font-size: 1.15rem;
+    line-height: 1.75;
+}
+
+.home-intro-text p {
+    margin: 0 0 14px;
+}
+
+.home-intro-text p:last-child {
+    margin-bottom: 0;
+}
+
+.home-intro-text strong {
+    color: #fbcf60;
+}
+
+.home-intro-text a {
+    color: #fbcf60;
+    font-weight: 600;
+}
+
+@media (max-width: 599px) {
+    .home-intro {
+        margin-bottom: 40px;
+    }
+
+    .home-intro-text {
+        font-size: 1.05rem;
+        text-align: left;
+    }
+}

@@ -18,7 +18,7 @@ export const seoText = {
     "/menu": {
         title: "Menu JoyTime – Café-restaurant à Aouina, Tunis",
         description:
-            "Découvrez la carte du café-restaurant JoyTime à Aouina, Tunis : plats, boissons et desserts à savourer entre deux parties d'arcade ou de PS5.",
+            "Pizzas, burgers, tacos, crêpes, petits-déjeuners, milkshakes et cafés : découvrez la carte du café-restaurant JoyTime à Aouina, Tunis.",
     },
     "/anniversaire": {
         title: "Anniversaire enfant à Tunis (Aouina) – Packs JoyTime",

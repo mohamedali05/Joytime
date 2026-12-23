@@ -6,26 +6,32 @@ import slide5 from "../assets/anniversaires/anniversaire-slide-5.webp";
 import "../styles/anniversaire.css";
 
 export default function Anniversaire() {
+    // `alt` reprend le contenu écrit sur chaque visuel : il est lu par Google
+    // et par les lecteurs d'écran. Le mettre à jour si un visuel change.
     const slides = [
         {
             id: 1,
             title: "Pack Playground",
             img: slide2,
+            alt: "Pack Playground, idéal pour les amateurs de sauts et d'aventures : accès d'une heure au parc trampoline et labyrinthe, chaussettes antidérapantes, mini-pizza au choix (Margherita ou Neptune), une bouteille d'eau minérale 0,5 L et une carte de jeux d'une valeur de 100 DT. Prix : 350 DT pour 10 personnes, soit 35 DT par personne.",
         },
         {
             id: 2,
             title: "Pack PlayStation",
             img: slide3,
+            alt: "Pack PlayStation, la formule parfaite pour les gamers : accès de deux heures à l'espace PlayStation 5, deux mini-burgers avec frites ou une mini-pizza au choix (Margherita ou Neptune), une boisson au choix (eau 0,5 L ou soda) et une carte de jeux d'une valeur de 100 DT. Prix : 350 DT pour 10 personnes, soit 35 DT par personne.",
         },
         {
             id: 3,
             title: "Pack Tentation",
             img: slide4,
+            alt: "Pack Tentation, l'offre complète pour fêter un anniversaire inoubliable : accès de deux heures au parc trampoline et labyrinthe, chaussettes antidérapantes, mini-pizza au choix (Margherita ou Neptune), une portion de frites, une boisson au choix (eau 0,5 L ou soda), une carte de jeux d'une valeur de 100 DT, décoration de fête et gâteau d'anniversaire de 20 cm (chocolat ou noisettes). Prix : 500 DT pour 10 personnes, soit 50 DT par personne.",
         },
         {
             id: 4,
             title: "Pack JOYTIME",
             img: slide5,
+            alt: "Pack JOYTIME, l'expérience ultime combinant toutes nos activités : accès d'une heure au parc trampoline et labyrinthe, accès d'une heure à l'espace PlayStation 5, chaussettes antidérapantes, deux mini-burgers avec frites ou une mini-pizza au choix (Margherita ou Neptune), une boisson au choix (eau 0,5 L ou soda), une carte de jeux d'une valeur de 100 DT, décoration de fête et gâteau d'anniversaire de 20 cm (chocolat ou noisettes). Prix : 600 DT pour 10 personnes, soit 60 DT par personne.",
         },
     ];
 
@@ -80,14 +86,20 @@ export default function Anniversaire() {
             <section className="anniversaire-header">
                 <h1>Anniversaires JoyTime</h1>
                 <p>
-                    Découvrez nos formules anniversaire et réservez celle qui vous convient.
+                    Fêtez l'anniversaire de votre enfant à Tunis chez JoyTime, à Aouina :
+                    trampolines et labyrinthe, salle d'arcade, consoles PS5, repas et
+                    gâteau, on s'occupe de tout. Nos formules pour 10 personnes
+                    commencent à 350 DT (35 DT par personne).
+                </p>
+                <p>
+                    Découvrez nos packs ci-dessous et réservez celui qui vous convient.
                 </p>
             </section>
 
             <section className="anniversaire-slides">
                 {slides.map((slide) => (
                     <article key={slide.id} className="anniversaire-slide-card">
-                        <img src={slide.img} alt={slide.title} />
+                        <img src={slide.img} alt={slide.alt} />
                     </article>
                 ))}
             </section>

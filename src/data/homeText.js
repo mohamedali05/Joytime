@@ -24,6 +24,20 @@ export const homeText = {
         activerSon: "Activer le son",
         couperSon: "Couper le son",
     },
+    // Présentation affichée entre la vidéo et « Nos services » (Markdown).
+    // Elle sert aussi au référencement : on y place les mots que les gens
+    // tapent sur Google (café avec espace enfants, aire de jeux Aouina,
+    // anniversaire enfant Tunis…). Les liens commençant par « / » restent
+    // dans le site sans recharger la page.
+    presentation: {
+        title: "Café-restaurant et espace de jeux à Aouina, Tunis",
+        text: `**JoyTime** est un **café-restaurant avec espace enfants** au cœur d'Aouina, à Tunis. Pendant que vous profitez d'un café, d'un petit-déjeuner ou d'une pizza, les enfants se défoulent en toute sécurité dans notre **aire de jeux** : trampolines, labyrinthe et piscine à balles.
+
+Pour les grands comme pour les petits, notre **salle d'arcade** réunit des bornes rétro et modernes, et notre espace **PS5** accueille vos sessions de jeu entre amis.
+
+Vous préparez un **anniversaire d'enfant à Tunis** ? Nos formules tout compris (jeux, repas, gâteau, décoration) commencent à 35 DT par personne : [découvrez nos packs anniversaire](/anniversaire).
+`,
+    },
     servicesTitle: "Nos services",
     cards: [
         {

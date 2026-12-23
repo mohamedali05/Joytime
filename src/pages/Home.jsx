@@ -1,6 +1,15 @@
 import Card from "../components/Card";
 import HeroMontage from "../components/HeroMontage";
 import { homeText } from "../data/homeText";
+import ReactMarkdown from "react-markdown";
+import { Link } from "react-router-dom";
+import "../styles/home.css";
+
+// Lien Markdown : navigation interne via le routeur (pas de rechargement),
+// lien externe classique sinon.
+function MarkdownLink({ href = "", children }) {
+    return href.startsWith("/") ? <Link to={href}>{children}</Link> : <a href={href}>{children}</a>;
+}
 import playstation1 from "../assets/playstation_1.webp";
 import playstation2 from "../assets/playstation_2.webp";
 import playstation3 from "../assets/playstation_3.webp";
@@ -24,7 +33,7 @@ export default function Home() {
     const arcade = [arcade1, arcade2, arcade3, arcade4];
     const playground = [playground1, playground2, playground3, playground4];
     const cafe = [cafe1, cafe2, cafe3, cafe4];
-    const { heroTitle, heroDescription, montage, servicesTitle, cards } = homeText;
+    const { heroTitle, heroDescription, montage, presentation, servicesTitle, cards } = homeText;
     const cardsImages = [ps5Images, arcade, cafe, playground];
 
     return (
@@ -34,6 +43,16 @@ export default function Home() {
 
             {/* CONTENU */}
             <div className="container">
+                {/* Présentation (texte lu par Google : quartier, activités, anniversaires) */}
+                <section className="home-intro">
+                    <h2 className="section-title">{presentation.title}</h2>
+                    <div className="home-intro-text">
+                        <ReactMarkdown components={{ a: MarkdownLink }}>
+                            {presentation.text}
+                        </ReactMarkdown>
+                    </div>
+                </section>
+
                 <h2 className="section-title">{servicesTitle}</h2>
                 <div className="cards-grid">
                     {cards.map((card, index) => (
