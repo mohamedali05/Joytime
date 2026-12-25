@@ -170,7 +170,7 @@
     cursor: default;
 }
 
-/* Barre de contrôle sous le livre / carrousel */
+/* Barre de contrôle sous le livre / la liste de pages */
 .flip-controls {
     flex: 0 0 auto;
     display: flex;

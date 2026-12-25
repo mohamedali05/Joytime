@@ -5,12 +5,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Project
 
 Marketing site for **JoyTime** (restaurant · café · game park in Tunisia): home,
-menu (flipbook/carousel), birthday packages, and contact. The UI copy is in
+menu (flipbook / vertical reading), birthday packages, and contact. The UI copy is in
 **French** — keep new user-facing strings in French and match the existing tone.
 
 - **Frontend**: React 19 + Vite + React Router 7 (single-page app).
-- **Backend** (optional, not wired into the frontend): FastAPI service that emails
-  birthday reservation requests via SMTP.
+- **Reservations**: a Vercel serverless function ([api/reservation.js](api/reservation.js))
+  that emails birthday reservation requests via SMTP.
 
 ## Commands
 
@@ -22,12 +22,8 @@ npm run preview    # serve the production build locally
 npm run lint       # ESLint (flat config, eslint.config.js)
 ```
 
-Backend (only if working on the API — see README.md for full setup):
-
-```bash
-cd backend
-uvicorn main:app --reload --port 8000   # API → http://localhost:8000 (docs: /docs)
-```
+`npm run dev` does not serve `api/`; use `vercel dev` to test the reservation
+function locally (see README.md for the env variables).
 
 There is no test suite.
 
@@ -53,7 +49,8 @@ There is no test suite.
 
 The most involved component. Pages are loaded with `import.meta.glob` from
 `src/assets/new_menu/*.webp` (sorted by filename) — **add/reorder menu pages by
-changing files in that folder**, no code change needed. It renders in two modes
+changing files in that folder** and updating `menuPageAlts` in
+[src/data/menuText.js](src/data/menuText.js) (same order). It renders in two modes
 decided purely by available geometry, not device model:
 
 - **Spread / book mode** (`react-pageflip`) when `window.innerWidth >= 900` AND
@@ -67,23 +64,64 @@ decided purely by available geometry, not device model:
   prev/next buttons (an `IntersectionObserver` tracks the current page).
 
 Page 1 loads first with high priority; the other pages only get their `src` once
-it has loaded. `PAGE_RATIO` (Menu.jsx) and `aspect-ratio` (menu.css) must match
+it has loaded (or after 2 s at the latest). `PAGE_RATIO` (Menu.jsx) and `aspect-ratio` (menu.css) must match
 the images' width/height (currently 0.35, rendered from
-`src/data/Menu_Joytime.pdf` cropped to its trim box).
+`src/data/Menu_Joytime.pdf` cropped to its trim box; the PDF's 8th
+page, a back cover with a QR code, is deliberately not on the site).
 
 A `ResizeObserver` + resize/orientation listeners recompute the mode and page
 dimensions from the rendered stage size and the fixed `PAGE_RATIO`. When editing,
 preserve this measurement-driven approach rather than hardcoding breakpoints for
 specific devices.
 
-### Backend ([backend/main.py](backend/main.py))
+### SEO (référencement)
 
-Single `POST /api/reservations` endpoint. Validates a `ReservationRequest`
-(pydantic — the `formule` values and phone/count constraints must stay in sync
-with the frontend form) and sends an email via SMTP using `backend/.env`
-(`SMTP_*`, `MAIL_TO`, `FRONTEND_ORIGIN`). CORS allows only `FRONTEND_ORIGIN`.
+Production URL: `https://www.joytimetunisie.com` (`SITE_URL` in
+[src/data/seoText.js](src/data/seoText.js)). Hosted on Vercel; `vercel.json`
+rewrites every non-`/api/` path to `index.html` (SPA, no SSR/prerender).
+Target searches are local: café/restaurant avec espace enfants, aire de jeux,
+salle d'arcade, PS5, anniversaire enfant — always tied to **Aouina, Tunis**.
 
-> **Note:** the Anniversaire form ([src/pages/Anniversaire.jsx](src/pages/Anniversaire.jsx))
-> currently only `console.log`s + `alert`s the reservation — it does **not** yet
-> call `POST /api/reservations`. Wiring the form to the backend is the intended
-> integration point if that work comes up.
+- **Per-page title + description**: [src/data/seoText.js](src/data/seoText.js),
+  keyed by route path. [src/components/Seo.jsx](src/components/Seo.jsx)
+  (mounted once in `App.jsx`) applies them on each route change: `document.title`,
+  `meta description`, `og:title/description/url` and `link rel=canonical`.
+  Unknown paths fall back to `/`. Keep titles ≲ 60 chars, descriptions ≲ 155.
+- **Static head in [index.html](index.html)**: the `/` title/description/canonical
+  and Open Graph tags are hard-coded there too, because WhatsApp/Facebook
+  previews don't run JS — **keep them identical to `seoText["/"]`**. Share image
+  is `public/og-image.jpg` (1200×630, neon logo).
+- **Structured data**: a JSON-LD block in `index.html`
+  (`EntertainmentBusiness` + `CafeOrCoffeeShop`) with address, phone, menu URL
+  and social links (`sameAs`). Name / address / phone must stay identical
+  across this block, [src/pages/Contact.jsx](src/pages/Contact.jsx),
+  `seoText["/nous-contacter"]` and the Google Business Profile listing:
+  JoyTime, 59 Avenue Khaled Ibn El Walid, Aouina, Tunis 2045, +216 98 785 305.
+- **`public/robots.txt`** (allow all, points to the sitemap) and
+  **`public/sitemap.xml`** (the four routes).
+- **Text Google can read**: the menu and the birthday packs are images, so
+  their content is duplicated in `alt` text — menu pages in
+  [src/data/menuText.js](src/data/menuText.js) (`menuPageAlts`, one entry per
+  file of `src/assets/new_menu/`, in order), packs in the `alt` field of each
+  slide in `Anniversaire.jsx`. Update them when the visuals change. The Home
+  page has a keyword-rich Markdown `presentation` block in `homeText.js`
+  (internal links starting with `/` are rendered as router `<Link>`s).
+
+**Adding a page**: besides the route/Navbar link, add its entry to `seoText.js`
+and its URL to `public/sitemap.xml`.
+
+Off-site (not in the repo, but the biggest lever for local search): the Google
+Business Profile listing (business.google.com) — primary category Café or
+Restaurant, extra categories « Aire de jeux intérieure » / « Salle d'arcade »,
+hours, photos, link to the site — and Google Search Console (submit the sitemap).
+
+### Reservations ([api/reservation.js](api/reservation.js))
+
+Vercel serverless function, `POST /api/reservation`, called by the form in
+[src/pages/Anniversaire.jsx](src/pages/Anniversaire.jsx). It validates the
+request, then sends an email via SMTP (`nodemailer`). The `FORMULES` values and
+the phone / date / count constraints must stay in sync with the form. Errors are
+returned as `{ erreur }` in French and shown to the user as is.
+
+Env variables (Vercel project settings): `SMTP_HOST`, `SMTP_PORT` (default 465),
+`SMTP_USER`, `SMTP_PASSWORD`, `MAIL_TO`.
