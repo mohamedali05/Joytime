@@ -10,20 +10,6 @@ export const homeText = {
         activerSon: "Activer la musique",
         couperSon: "Couper la musique",
     },
-    // Ancien en-tête animé (JOYO à Tunis), conservé mais plus affiché.
-    trailer: {
-        label: "Vidéo d'accueil : JOYO, la mascotte de JoyTime, se promène dans une rue de Tunis au coucher du soleil et s'arrête devant la salle d'arcade JoyTime.",
-        lieu: "Tunis · 19h47",
-        // Bandeau écrit qui défile en bas de la vidéo pendant et après la voix off.
-        bandeau: [
-            { texte: "هيا تجي تتفرهد معنا في جوي تايم", lang: "ar" },
-            { texte: "Venez vous éclater chez JoyTime", lang: "fr" },
-            { texte: "مرحبا بكم", lang: "ar" },
-            { texte: "Bienvenue !", lang: "fr" },
-        ],
-        activerSon: "Activer le son",
-        couperSon: "Couper le son",
-    },
     // Présentation affichée entre la vidéo et « Nos services » (Markdown).
     // Elle sert aussi au référencement : on y place les mots que les gens
     // tapent sur Google (café avec espace enfants, aire de jeux Aouina,
