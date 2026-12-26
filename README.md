@@ -1,7 +1,8 @@
 # Site JoyTime
 
 Site vitrine de **JoyTime** (restaurant · café · parc de jeux) : accueil, menu
-(livre à feuilleter sur ordinateur, défilement vertical sur mobile), anniversaires et contact.
+(livre à feuilleter sur les écrans larges, défilement vertical sur les autres),
+anniversaires et contact.
 
 - **Frontend** : React 19 + Vite + React Router.
 - **Réservations** : fonction serverless Vercel (`api/reservation.js`) qui envoie
@@ -9,12 +10,13 @@ Site vitrine de **JoyTime** (restaurant · café · parc de jeux) : accueil, men
 
 ## Prérequis
 
-- [Node.js](https://nodejs.org/) 18 ou plus (fournit `npm`).
+- [Node.js](https://nodejs.org/) 22.12 ou plus (fournit `npm`). La version 20 convient
+  aussi à partir de la 20.19.
 
 ## Lancer le site (frontend)
 
 ```bash
-# À la racine du dépôt (Site-joytime/)
+# À la racine du dépôt
 npm install        # à faire une seule fois (installe les dépendances)
 npm run dev        # démarre le serveur de dev → http://localhost:5173
 ```
@@ -48,8 +50,14 @@ variables dans `.env.local` (ignoré par git) et utiliser `vercel dev`
 ## Mettre à jour le menu
 
 Le menu affiché vient des images `src/assets/new_menu/page_001.webp` à
-`page_007.webp` (le même jeu sur ordinateur et sur mobile), triées par nom de
-fichier. Elles sont tirées de `src/data/Menu_Joytime.pdf` ; la 8e page du PDF
+`page_007.webp`, triées par nom de fichier. Les mêmes images servent aux deux
+affichages, choisis selon la taille de la fenêtre et non selon l'appareil :
+
+- **livre à feuilleter** : fenêtre en paysage d'au moins 900 px de large
+  (ordinateur, mais aussi tablette à l'horizontale) ;
+- **défilement vertical** : dans tous les autres cas.
+
+Les images sont tirées de `src/data/Menu_Joytime.pdf` ; la 8e page du PDF
 (dos avec QR code) n'est pas affichée sur le site.
 
 Pour changer la carte :
@@ -70,7 +78,10 @@ src/
   pages/        Home, Menu, Anniversaire, Contact
   styles/       CSS par page/section
   assets/       images (.webp), dont new_menu/ (pages du menu)
+    video/      vidéos de la page d'accueil et leurs images fixes
   data/         textes du site, PDF du menu
 api/
   reservation.js  fonction Vercel (réservations par e-mail)
+public/         icônes du site, image de partage, robots.txt, sitemap.xml
+montage/        scripts et notes de fabrication de la vidéo d'accueil
 ```
