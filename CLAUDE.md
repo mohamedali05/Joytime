@@ -55,17 +55,17 @@ decided purely by available geometry, not device model:
 
 - **Spread / book mode** (`react-pageflip`) when `window.innerWidth >= 900` AND
   landscape — two portrait pages side by side. Page width is sized from the
-  stage width (capped by `MAX_PAGE` = 480px) so the text stays readable; the
+  stage width (capped by `MAX_PAGE` = 720px) so the text stays readable; the
   book is therefore taller than the screen and the user scrolls to read it
   (side arrows and the counter bar are sticky; flipping scrolls back to the
   top of the book).
-- **Vertical reading mode** otherwise: pages stacked full width (max 640px), read
+- **Vertical reading mode** otherwise: pages stacked full width (max 760px), read
   by scrolling the page; a sticky bottom bar shows the page counter and
   prev/next buttons (an `IntersectionObserver` tracks the current page).
 
 Page 1 loads first with high priority; the other pages only get their `src` once
 it has loaded (or after 2 s at the latest). `PAGE_RATIO` (Menu.jsx) and `aspect-ratio` (menu.css) must match
-the images' width/height (currently 0.35, rendered from
+the images' width/height (currently 0.55, rendered from
 `src/data/Menu_Joytime.pdf` cropped to its trim box; the PDF's 8th
 page, a back cover with a QR code, is deliberately not on the site).
 

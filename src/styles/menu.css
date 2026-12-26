@@ -98,7 +98,7 @@
 
 .menu-list {
     width: 100%;
-    max-width: 640px; /* tablettes : évite des pages démesurées */
+    max-width: 760px; /* tablettes : évite des pages démesurées */
     display: flex;
     flex-direction: column;
     gap: clamp(10px, 2.5vw, 18px);
@@ -109,7 +109,7 @@
     height: auto;
     /* Réserve la place de la page avant son chargement (fond discret au
        lieu d'un vide) — ratio des fichiers de new_menu/. */
-    aspect-ratio: 0.35; /* = PAGE_RATIO dans Menu.jsx */
+    aspect-ratio: 0.55; /* = PAGE_RATIO dans Menu.jsx */
     background: rgba(255, 255, 255, 0.12);
     display: block;
     border-radius: 8px;

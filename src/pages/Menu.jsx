@@ -30,13 +30,13 @@ const imgProps = (src, i, firstLoaded, onFirstLoad) =>
         : { src: firstLoaded ? src : undefined, decoding: "async" };
 
 // Ratio réel d'une page = largeur / hauteur (format fini du PDF
-// src/data/Menu_Joytime.pdf : 297,6 × 850,4 pt → images 1200 × 3429 px).
-const PAGE_RATIO = 0.35;
+// src/data/Menu_Joytime.pdf : 467,7 × 850,4 pt → images 1600 × 2909 px).
+const PAGE_RATIO = 0.55;
 const MIN_PAGE = 150;
 // Largeur d'une page en mode livre : assez grande pour lire le texte sans
 // zoomer. Le livre dépasse alors la hauteur de l'écran → on fait défiler la
 // page pour le lire (flèches et compteur restent visibles, voir menu.css).
-const MAX_PAGE = 480;
+const MAX_PAGE = 720;
 
 // Mode "livre" (double-page) seulement si l'écran est large ET paysage :
 // il faut la place pour deux pages lisibles côte à côte. Sinon, lecture
@@ -205,7 +205,9 @@ export default function Menu() {
                                 drawShadow={true}
                                 flippingTime={700}
                                 usePortrait={false}
-                                startPage={0}
+                                // Le livre est recréé quand sa taille change (key) :
+                                // il rouvre à la page en cours, pas à la couverture.
+                                startPage={index}
                                 className="flipbook"
                                 onFlip={(e) => {
                                     setIndex(e.data);

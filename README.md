@@ -60,10 +60,14 @@ affichages, choisis selon la taille de la fenêtre et non selon l'appareil :
 Les images sont tirées de `src/data/Menu_Joytime.pdf` ; la 8e page du PDF
 (dos avec QR code) n'est pas affichée sur le site.
 
+Attention : dans ce PDF, les prix de Family Box et Menu Play (page 3) sont
+inversés. L'image `page_003.webp` a été corrigée à la main (Family Box
+59,000 DT, Menu Play 15,000 DT) : à refaire si on la régénère depuis ce PDF.
+
 Pour changer la carte :
 
 1. Exporter chaque page du PDF en `.webp`, rognée au format fini (sans les
-   marges de coupe), en 1200 px de large environ.
+   marges de coupe), en 1600 px de large environ.
 2. Remplacer les fichiers dans `src/assets/new_menu/`.
 3. Mettre à jour les descriptions dans `src/data/menuText.js` (une par page,
    dans le même ordre).
