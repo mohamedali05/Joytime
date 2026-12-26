@@ -1,8 +1,7 @@
 .anniversaire-page {
     min-height: 100vh;
     background: #0f172a;
-    padding: 50px 20px;
-    position: relative;
+    padding: 50px 24px 70px;
 }
 
 .anniversaire-header {
@@ -11,202 +10,212 @@
 }
 
 .anniversaire-header h1 {
-    font-size: 4rem;
-    margin-bottom: 15px;
+    font-size: clamp(1.8rem, 6vw, 3.4rem);
+    line-height: 1.15;
+    margin: 0 0 15px;
     color: #fbcf60;
     text-transform: uppercase;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.08em;
+    font-kerning: none; /* Fredoka colle le I et le V : « ANNIVERSAIRE » */
     font-family: "Fredoka", "Segoe UI", sans-serif;
-    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
 }
 
 .anniversaire-header p {
-    font-size: 1.2rem;
+    font-size: 1.05rem;
     color: #e2e8f0;
-    max-width: 820px;
-    margin: 0 auto 10px;
+    max-width: 760px;
+    margin: 0 auto;
     line-height: 1.6;
 }
 
-.anniversaire-slides {
-    display: flex;
-    flex-direction: column;
-    gap: 45px;
-    align-items: center;
-}
-
-.anniversaire-slide-card {
-    width: 90%;
-    max-width: 1100px;
-    border-radius: 18px;
-    overflow: hidden;
-    border: 3px solid #fbcf60;
-    background: #1e293b;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.anniversaire-slide-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
-}
-
-.anniversaire-slide-card img {
-    width: 100%;
-    display: block;
-}
-
-.reserve-floating-btn {
-    position: fixed;
-    right: 25px;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 50;
-    background: #fbcf60;
-    color: #0f172a;
-    padding: 16px 26px;
-    border-radius: 999px;
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 1.1rem;
-    font-family: "Fredoka", "Segoe UI", sans-serif;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-    transition: transform 0.3s ease, background 0.3s ease;
-}
-
-.reserve-floating-btn:hover {
-    background: #f59e0b;
-    transform: translateY(-50%) scale(1.08);
-}
-
-.reservation-section {
-    width: 90%;
-    max-width: 1000px;
-    margin: 70px auto 0;
-    padding: 40px;
-    background: #1e293b;
-    border: 3px solid #fbcf60;
-    border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-}
-
-.reservation-section h2 {
-    color: #fbcf60;
-    text-align: center;
-    font-size: 2.5rem;
-    margin-bottom: 30px;
-    font-family: "Fredoka", "Segoe UI", sans-serif;
-}
-
-.reservation-form {
+/* ---------- PACKS ----------
+   4 colonnes sur ordinateur, 2 × 2 sur tablette, 1 sur téléphone.
+   Chaque pack occupe 5 lignes de la grille commune (subgrid) : photo, titre,
+   prix, liste et bouton restent alignés d'une colonne à l'autre. */
+.packs {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 22px;
+    max-width: 1480px;
+    margin: 0 auto;
 }
 
-.form-group {
-    display: flex;
-    flex-direction: column;
+.pack {
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    margin-bottom: 28px;
+    background: #1e293b;
+    border: 3px solid transparent;
+    border-radius: 18px;
 }
 
-.form-group.full-width {
-    grid-column: span 2;
-}
-
-.form-group label {
-    margin-bottom: 8px;
-    color: #fbcf60;
-    font-weight: bold;
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-    padding: 14px;
-    border-radius: 10px;
-    border: 2px solid transparent;
-    outline: none;
-    font-size: 1rem;
-    background: #f8fafc;
-    color: #0f172a;
-    /* Les champs (date notamment) ne doivent jamais dépasser leur colonne sur petit écran */
-    width: 100%;
-    min-width: 0;
-    box-sizing: border-box;
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
+.pack-en-avant {
     border-color: #fbcf60;
 }
 
-.reservation-submit {
-    grid-column: span 2;
-    justify-self: center;
-    background: #9333ea;
-    color: white;
-    border: none;
-    padding: 16px 36px;
+.pack-photo {
+    position: relative;
+}
+
+.pack-photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 15px 15px 0 0;
+}
+
+.pack-badge {
+    position: absolute;
+    /* À cheval sur le bord du cadre, pour ne pas cacher la photo. */
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -55%);
+    white-space: nowrap;
+    padding: 4px 16px;
     border-radius: 999px;
+    background: #fbcf60;
+    color: #0f172a;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+/* Bandeau de papier déchiré, repris des visuels JoyTime, posé sur la photo. */
+.pack-titre {
+    position: relative;
+    margin: -34px -8px 0;
+    padding: 18px 20px 20px;
+    text-align: center;
+    color: #0f172a;
+    background: var(--pack-couleur);
+    transform: rotate(-1.5deg);
+    clip-path: polygon(
+        0 7%, 9% 3%, 21% 6%, 34% 1%, 48% 4%, 63% 0, 78% 4%, 90% 1%, 100% 5%,
+        99% 28%, 100% 52%, 98.5% 76%, 100% 95%,
+        88% 98%, 74% 94%, 59% 99%, 43% 95%, 28% 100%, 13% 96%, 1% 99%,
+        0 74%, 1.5% 48%, 0 25%
+    );
+}
+
+.pack-titre h2 {
+    margin: 0;
+    font-family: "Fredoka", "Segoe UI", sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.pack-titre p {
+    margin: 4px 0 0;
+    text-wrap: balance;
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+.pack-prix {
+    margin: 0;
+    padding: 20px 20px 0;
+    text-align: center;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: #cbd5e1;
+}
+
+.pack-prix strong {
+    display: block;
+    font-family: "Fredoka", "Segoe UI", sans-serif;
+    font-size: 2.5rem;
+    line-height: 1.1;
+    margin-bottom: 6px;
+    color: var(--pack-couleur);
+}
+
+.pack-prix strong span {
+    display: block;
+    font-size: 1.5rem;
+    line-height: 1.2;
+}
+
+.pack-inclus {
+    margin: 0;
+    padding: 20px 20px 0;
+    list-style: none;
+}
+
+.pack-inclus li {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: #f1f5f9;
+}
+
+.pack .bouton-reserver {
+    margin: 12px 20px 22px;
+}
+
+/* Bouton principal : « Réserver » des packs et actions du panneau. */
+.bouton-reserver {
+    min-height: 50px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 999px;
+    background: #fbcf60;
+    color: #0f172a;
+    font-family: "Fredoka", "Segoe UI", sans-serif;
     font-size: 1.1rem;
-    font-weight: bold;
+    font-weight: 600;
     cursor: pointer;
-    transition: background 0.3s ease, transform 0.3s ease;
+    transition: background 0.2s ease;
 }
 
-.reservation-submit:hover {
-    background: #7e22ce;
-    transform: scale(1.05);
+.bouton-reserver:hover {
+    background: #f59e0b;
 }
 
-@media (max-width: 768px) {
-    .anniversaire-header h1 {
-        font-size: 2.5rem;
+.bouton-reserver:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
+}
+
+.bouton-reserver:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+@media (max-width: 1100px) {
+    .packs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 860px;
     }
 
-    .reserve-floating-btn {
-        right: 15px;
-        bottom: 20px;
-        top: auto;
-        transform: none;
-        padding: 14px 22px;
+    .pack-photo img {
+        aspect-ratio: 16 / 10;
+    }
+}
+
+@media (max-width: 640px) {
+    .anniversaire-page {
+        padding: 32px 18px 40px;
     }
 
-    .reserve-floating-btn:hover {
-        transform: scale(1.05);
+    .anniversaire-header {
+        margin-bottom: 28px;
     }
 
-    .reservation-form {
+    .anniversaire-header p {
+        font-size: 0.95rem;
+    }
+
+    .packs {
         grid-template-columns: minmax(0, 1fr);
+        max-width: 460px;
     }
 
-    .form-group.full-width,
-    .reservation-submit {
-        grid-column: span 1;
-    }
-
-    .reservation-section {
-        padding: 25px;
-    }
-}
-
-/* Petits téléphones : titres et marges réduits pour éviter tout débordement horizontal */
-@media (max-width: 480px) {
-    .anniversaire-header h1 {
-        font-size: clamp(1.8rem, 9vw, 2.5rem);
-        overflow-wrap: break-word;
-    }
-
-    .reservation-section {
-        width: auto;
-        margin-left: 0;
-        margin-right: 0;
-        padding: 20px 16px;
-    }
-
-    .reservation-section h2 {
-        font-size: clamp(1.5rem, 7vw, 2rem);
-        overflow-wrap: break-word;
+    .pack-photo img {
+        aspect-ratio: 16 / 9;
     }
 }

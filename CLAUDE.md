@@ -86,7 +86,8 @@ salle d'arcade, PS5, anniversaire enfant — always tied to **Aouina, Tunis**.
   keyed by route path. [src/components/Seo.jsx](src/components/Seo.jsx)
   (mounted once in `App.jsx`) applies them on each route change: `document.title`,
   `meta description`, `og:title/description/url` and `link rel=canonical`.
-  Unknown paths fall back to `/`. Keep titles ≲ 60 chars, descriptions ≲ 155.
+  Unknown paths fall back to `/` and
+  lookup is case-sensitive, so always link in lowercase (`/menu`, not `/Menu`). Keep titles ≲ 60 chars, descriptions ≲ 155.
 - **Static head in [index.html](index.html)**: the `/` title/description/canonical
   and Open Graph tags are hard-coded there too, because WhatsApp/Facebook
   previews don't run JS — **keep them identical to `seoText["/"]`**. Share image
@@ -97,13 +98,19 @@ salle d'arcade, PS5, anniversaire enfant — always tied to **Aouina, Tunis**.
   across this block, [src/pages/Contact.jsx](src/pages/Contact.jsx),
   `seoText["/nous-contacter"]` and the Google Business Profile listing:
   JoyTime, 59 Avenue Khaled Ibn El Walid, Aouina, Tunis 2045, +216 98 785 305.
+- **Birthday packs structured data**: `packsDonneesStructurees` in
+  [src/data/packsAnniversaire.js](src/data/packsAnniversaire.js) (`OfferCatalog`,
+  prices in TND), generated from the pack list and rendered by `Anniversaire.jsx`.
+  The starting price (350 DT / 10 people) is also written in the page intro,
+  `homeText.js` and `seoText["/anniversaire"]`.
 - **`public/robots.txt`** (allow all, points to the sitemap) and
-  **`public/sitemap.xml`** (the four routes).
-- **Text Google can read**: the menu and the birthday packs are images, so
-  their content is duplicated in `alt` text — menu pages in
-  [src/data/menuText.js](src/data/menuText.js) (`menuPageAlts`, one entry per
-  file of `src/assets/new_menu/`, in order), packs in the `alt` field of each
-  slide in `Anniversaire.jsx`. Update them when the visuals change. The Home
+  **`public/sitemap.xml`** (the four routes;
+  update `lastmod` when a page's content really changes).
+- **Text Google can read**: the menu is made of images, so its content is
+  duplicated in `alt` text in [src/data/menuText.js](src/data/menuText.js)
+  (`menuPageAlts`, one entry per file of `src/assets/new_menu/`, in order).
+  Update it when the visuals change. The birthday packs are real text, in
+  [src/data/packsAnniversaire.js](src/data/packsAnniversaire.js). The Home
   page has a keyword-rich Markdown `presentation` block in `homeText.js`
   (internal links starting with `/` are rendered as router `<Link>`s).
 
@@ -118,8 +125,10 @@ hours, photos, link to the site — and Google Search Console (submit the sitema
 ### Reservations ([api/reservation.js](api/reservation.js))
 
 Vercel serverless function, `POST /api/reservation`, called by the form in
-[src/pages/Anniversaire.jsx](src/pages/Anniversaire.jsx). It validates the
-request, then sends an email via SMTP (`nodemailer`). The `FORMULES` values and
+[src/components/PanneauReservation.jsx](src/components/PanneauReservation.jsx)
+(side panel opened by each pack's « Réserver » button on `/anniversaire`). It
+validates the request, then sends an email via SMTP (`nodemailer`). The
+`FORMULES` values must match the pack names in `packsAnniversaire.js`, and
 the phone / date / count constraints must stay in sync with the form. Errors are
 returned as `{ erreur }` in French and shown to the user as is.
 

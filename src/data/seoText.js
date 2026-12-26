@@ -23,7 +23,7 @@ export const seoText = {
     "/anniversaire": {
         title: "Anniversaire enfant à Tunis (Aouina) – Packs JoyTime",
         description:
-            "Fêtez l'anniversaire de votre enfant chez JoyTime à Aouina : Pack Playground, PlayStation, Tentation ou JOYTIME. Demandez votre réservation en ligne.",
+            "Anniversaire enfant à Aouina, Tunis : 4 packs dès 350 DT pour 10 personnes. Trampolines, PS5, arcade, repas et gâteau selon le pack. Réservez en ligne.",
     },
     "/nous-contacter": {
         title: "Contact & accès – JoyTime, Aouina, Tunis",

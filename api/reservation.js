@@ -1,6 +1,6 @@
 // Fonction serverless Vercel : POST /api/reservation
 // Reçoit une demande de réservation anniversaire, la vérifie, puis l'envoie par mail.
-// Les règles de validation doivent rester alignées avec le formulaire de src/pages/Anniversaire.jsx.
+// Les règles de validation doivent rester alignées avec src/components/PanneauReservation.jsx et src/data/packsAnniversaire.js.
 import nodemailer from "nodemailer";
 
 const FORMULES = [
