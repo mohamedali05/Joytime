@@ -1,5 +1,5 @@
 /* Hauteur de la barre, utilisée par les en-têtes vidéo de l'accueil
-   (hero-montage.css, joyo-trailer.css) pour tenir dans l'écran.
+   (hero-montage.css) pour tenir dans l'écran.
    À ajuster si la barre change de taille. */
 :root {
   --navbar-h: 110px;
