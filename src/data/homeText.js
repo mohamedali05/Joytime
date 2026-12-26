@@ -21,7 +21,7 @@ export const homeText = {
 
 Pour les grands comme pour les petits, notre **salle d'arcade** réunit des bornes rétro et modernes, et notre espace **PS5** accueille vos sessions de jeu entre amis.
 
-Vous préparez un **anniversaire d'enfant à Tunis** ? Nos formules tout compris (jeux, repas, gâteau, décoration) commencent à 35 DT par personne : [découvrez nos packs anniversaire](/anniversaire).
+Vous préparez un **anniversaire d'enfant à Tunis** ? Nos packs jeux et repas commencent à **350 DT pour 10 personnes**, soit 35 DT par personne, avec gâteau et décoration dans les plus complets : [découvrez nos packs anniversaire](/anniversaire).
 `,
     },
     servicesTitle: "Nos services",
@@ -59,7 +59,7 @@ Chez **Joytime**, redécouvrez le plaisir du jeu en toute simplicité, entre nos
 
 🍕 Que ce soit pour un snack rapide ou un moment détente entre amis, notre espace lounge est pensé pour allier confort et plaisir.
 
-👉 Découvrez notre carte complète ici : [Voir le menu](/Menu)
+👉 Découvrez notre carte complète ici : [Voir le menu](/menu)
 
 Chez **Joytime**, on ne vient pas seulement jouer… on vient aussi savourer.
 `,

@@ -63,6 +63,7 @@
   font-weight: bold;
   text-transform: uppercase;
   letter-spacing: 0.1em;
+  font-kerning: none; /* Fredoka colle le I et le V : « ANNIVERSAIRE » */
   transition: color 0.3s ease;
   white-space: nowrap;
 }
