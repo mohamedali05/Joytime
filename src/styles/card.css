@@ -38,9 +38,34 @@
     border-color: #f59e0b;
 }
 
+/* Bande de photos : glisse au doigt et s'arrête sur une photo à la fois */
+.card-image-track {
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+}
+
+.card-image-track::-webkit-scrollbar {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card-image-track {
+        scroll-behavior: auto;
+    }
+}
+
 .card-image-container img {
     display: block;
+    flex: 0 0 100%;
     width: 100%;
+    min-width: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
     aspect-ratio: 1 / 1;
     object-fit: cover;
 }
