@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Analytics } from "@vercel/analytics/react";
 import Navbar from "./components/Navbar";
 import Seo from "./components/Seo";
 import Home from "./pages/Home";
@@ -17,6 +18,7 @@ export default function App() {
         <Route path="/anniversaire" element={<Anniversaire />} />
         <Route path="/nous-contacter" element={<Contact />} />
       </Routes>
+      <Analytics />
     </BrowserRouter>
   );
 }
